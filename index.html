@@ -109,7 +109,9 @@
   .results { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 0; }
   .results li { background: var(--navy); color: #fff; border-radius: 8px; padding: 12px 4px; text-align: center; line-height: 1.4; }
   .results span { display: block; font-size: 12.5px; opacity: .85; }
-  .results b { display: block; font-size: 23px; font-weight: 900; letter-spacing: .02em; }
+  .results b { display: block; font-size: 26px; font-weight: 900; letter-spacing: .02em; }
+  .results b small { font-size: 13px; font-weight: 700; margin-left: 2px; }
+  .results-note { font-size: 12px; color: var(--muted); text-align: right; margin-top: 6px; }
 
   /* 2. 受講生から届いた報告 */
   .voices { list-style: none; display: grid; gap: 36px; }
@@ -223,13 +225,14 @@
       <p><b>指導はすべて、えすし学長が直接。</b>チームに任せません。第1期は10名だけです。</p>
     </div>
 
-    <!-- 要確認：数字は本人の2026-09-09のXポスト（彼女ができた人は数百名・結婚した人は数十名・親になった人も数十名）から。正確な人数と数え方を本人に確認してから公開する -->
+    <!-- 数字：本人の申告（2026-12-18「彼女ができた76名・結婚21名・親になった11名、かな多分」）を、確実な下限に切り下げて「以上」で表示。根拠（報告の一覧）がそろえば正確な数に直す -->
     <p class="results-title">これまでに教えた男性から届いた報告</p>
     <ul class="results">
-      <li><span>彼女ができた</span><b>数百名</b></li>
-      <li><span>結婚した</span><b>数十名</b></li>
-      <li><span>親になった</span><b>数十名</b></li>
+      <li><span>彼女ができた</span><b>70<small>名以上</small></b></li>
+      <li><span>結婚した</span><b>20<small>名以上</small></b></li>
+      <li><span>親になった</span><b>10<small>名以上</small></b></li>
     </ul>
+    <p class="results-note">2026年12月時点</p>
 
     <div class="cohort"><strong>第1期　2027年2月1日スタート</strong><br>定員10名・無料相談は1月24日まで</div>
     <a class="btn" href="https://lin.ee/TniNWVB" data-pos="fv">
