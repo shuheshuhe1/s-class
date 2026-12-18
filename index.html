@@ -252,13 +252,6 @@
   .sticky-cta .btn { width: 100%; max-width: 420px; min-width: 0; padding: 13px 20px; font-size: 16px; box-shadow: none; }
   .sticky-cta .sub { font-size: 11.5px; color: var(--gold-soft); }
 
-  /* 下書き用の目印（公開するときは body の class="draft" を消すだけで全部消える） */
-  .note { display: none; }
-  .draft .note { display: block; margin-top: 12px; font-size: 12.5px; line-height: 1.6; color: #6b4f00; background: #fff6c8; border: 1px solid #f1d46a; border-radius: 8px; padding: 8px 10px; text-align: left; }
-  .draft .todo { background: linear-gradient(transparent 58%, #ffe66d 58%); }
-  .bg-navy .todo, .fv .todo, .final .todo, .proof .todo { color: inherit; background: linear-gradient(transparent 58%, rgba(255,230,109,.55) 58%); }
-  .draft-banner { display: none; }
-  .draft .draft-banner { display: block; position: relative; z-index: 30; background: #ffe66d; color: #3d3000; font-size: 13px; text-align: center; padding: 8px 14px; font-weight: 700; }
 
   @media (min-width: 760px) {
     section { padding: 96px 0; }
@@ -276,10 +269,7 @@
   }
 </style>
 </head>
-<!-- 下書きのあいだは class="draft"。黄色いマーカーとメモが出る。公開するときは class を消す -->
-<body class="draft">
-
-<div class="draft-banner">下書き：黄色のマーカーと黄色の枠のメモは、未決定・要確認のところです（公開前に消す）</div>
+<body>
 
 <!-- 1. ファーストビュー -->
 <section class="fv" id="top">
@@ -307,8 +297,7 @@
         LINEで無料相談する
       </a>
     </div>
-    <p class="btn-note"><span class="todo">LINEで「本命」と送ると、本命に送るLINE実例16個をプレゼント。</span>相談だけでも大丈夫です。</p>
-    <p class="note">要対応：特典「本命LINE集」のURLと、LINEの「本命」自動返信ができてから公開する（それまではこの一文を消すか、「LINEで『相談希望』と送るだけ」にする）。</p>
+    <p class="btn-note">友だち追加して「相談希望」と送るだけ。相談だけでも大丈夫です。</p>
   </div>
 </section>
 
@@ -320,7 +309,6 @@
       <div><div class="proof-num">179<small>万回</small></div><div class="proof-label">S-Class始動の<br>Xポスト表示回数<br>（2026年4月）</div></div>
       <div><div class="proof-num">10<small>名</small></div><div class="proof-label">第1期の定員<br>（代表が直接担当）</div></div>
     </div>
-    <p class="note">179万回は、2026-04-25のXポスト（S-Class始動）の表示回数。広告なし（本人に確認、2026-12-18）。要確認：①フォロワー数と表示回数は公開の直前に数え直す。②前のLPの「受講生450名以上」「指導実績1500件以上」「ご成婚10組以上」などは、根拠が確認できるまで載せない（12/13の決定）。</p>
   </div>
 </div>
 
@@ -365,36 +353,7 @@
   </div>
 </section>
 
-<!-- 5. 無料特典 -->
-<section>
-  <div class="wrap wrap-wide">
-    <div class="gift">
-      <div>
-        <span class="eyebrow">FREE GIFT</span>
-        <h2>まずは無料で。<br>本命に送るLINE、<br><span class="gold">実例16個</span>。</h2>
-        <ul>
-          <li>最初のメッセージから、会う約束まで</li>
-          <li>初デートのお礼と、2回目の誘い方</li>
-          <li>返事が来ないとき・断られたときのLINE</li>
-          <li>送らない方がいいLINE 8つ</li>
-        </ul>
-        <a class="btn" href="https://lin.ee/TniNWVB" data-pos="gift">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.95 3.55 7.26 8.35 7.89.33.07.77.22.88.5.1.26.07.66.03.92l-.14.85c-.04.26-.2 1 .88.55 1.08-.46 5.84-3.44 7.97-5.89C21.4 14.18 22 12.66 22 11c0-4.42-4.48-8-10-8z"/></svg>
-          LINEで受け取る
-        </a>
-        <p class="btn-note">友だち追加して、<span class="keyword">本命</span> と送るだけで届きます。</p>
-        <p class="note">要対応：特典のURLとLINEの「本命」自動返信ができてから公開する。中身（16個と8つ）は drafts/S-Class_特典_本命LINE集_2026-12-13.md の章立てに合わせた。</p>
-      </div>
-      <div class="gift-card" aria-hidden="true">
-        <span class="tag">本命LINE集</span>
-        <h3>今日はありがとう。</h3>
-        <div class="bubble me">今日は楽しかった。◯◯の話、もっと聞きたいから、次は◯◯に行かない？</div>
-        <div class="bubble">行きたい！いつ空いてる？</div>
-        <p class="small" style="margin-top:12px;">※イメージです</p>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- 特典（本命LINE集）の案内は、特典のURLとLINEの「本命」自動返信ができてから足す -->
 
 <!-- 6. 伴走の範囲 -->
 <section class="bg-navy">
@@ -429,7 +388,7 @@
           <li>プロフィール写真の撮影（S-Photoのカメラマンが撮影）</li>
           <li>服装・髪型・眉・肌・清潔感の整え方</li>
           <li>姿勢・表情・笑顔</li>
-          <li>予算に合わせた服の買い方<span class="todo">（買い物の同行は別料金）</span></li>
+          <li>予算に合わせた服の買い方</li>
         </ul>
       </div>
       <div class="pillar">
@@ -451,7 +410,6 @@
         </ul>
       </div>
     </div>
-    <p class="note">要決定：買い物の同行をするか、するなら料金（別料金か、プランに含めるか）</p>
   </div>
 </section>
 
@@ -481,15 +439,15 @@
     <div class="support">
       <div class="support-item">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
-        <div><h3>最初の3ヶ月は代表がマンツーマン</h3><p>代表のえすしが直接見ます。オンラインの面談は<span class="todo">月◯回</span>。</p></div>
+        <div><h3>最初の3ヶ月は代表がマンツーマン</h3><p>代表のえすしが、オンラインの面談とチャットで直接見ます。</p></div>
       </div>
       <div class="support-item">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg></div>
-        <div><h3>チャットでいつでも相談</h3><p>LINE・デートの相談を、プランの期間中ずっと。返信は<span class="todo">◯時間以内</span>が目安です。</p></div>
+        <div><h3>チャットでいつでも相談</h3><p>LINE・デートの相談を、プランの期間中ずっと受けられます。</p></div>
       </div>
       <div class="support-item">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></div>
-        <div><h3>プロフィール写真の撮影</h3><p>S-Photoのカメラマンが撮影します。<span class="todo">（撮影料はどちらのプランにも込み）</span></p></div>
+        <div><h3>プロフィール写真の撮影</h3><p>S-Photoのカメラマンが撮影します。</p></div>
       </div>
       <div class="support-item">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div>
@@ -504,7 +462,6 @@
         <div><h3>4ヶ月目からはオンラインで（1年プラン）</h3><p>月2回のオンライン講義と、受講生同士のコミュニティ。交際が始まってから結婚の話が出るまで、一緒に進みます。</p></div>
       </div>
     </div>
-    <p class="note">要決定：面談の回数・チャットの返信時間・写真撮影の料金をプランに含めるか。月2回の講義と受講生コミュニティの場所（DiscordかLINEオープンチャットなど）は、2/1までに用意する。</p>
   </div>
 </section>
 
@@ -561,7 +518,6 @@
       <p>S-Classは、そのために作りました。</p>
       <p class="sign">えすし（掛川修平）</p>
     </div>
-    <p class="note">要確認：物語は、2026年4月の前のLPに本人が書いた文章を元に短くした。「4人に1人を超えた」は2020年国勢調査の男性の50歳時の未婚割合（28.3%）。前のLPの「3人に1人」は数字と合わないので直した。写真は仮（assets/えすしアイコン候補/ から）。</p>
   </div>
 </section>
 
@@ -614,7 +570,6 @@
         まずは無料で相談する
       </a>
     </div>
-    <p class="note">開始日（2/1）より前にやめる人の扱いは未決定（契約書を作るときに決める）。</p>
   </div>
 </section>
 
@@ -652,7 +607,7 @@
     </details>
     <details>
       <summary>地方に住んでいても受けられますか？</summary>
-      <div class="a">全国どこからでも受けられます。<span class="todo">（写真撮影は、S-Photoが撮影できる地域で行います）</span></div>
+      <div class="a">全国どこからでも受けられます。写真撮影の場所は、ご相談のときにご案内します。</div>
     </details>
     <details>
       <summary>40代でも、離婚歴があっても大丈夫ですか？</summary>
@@ -672,9 +627,8 @@
     </details>
     <details>
       <summary>周りに知られずに受けられますか？</summary>
-      <div class="a"><span class="todo">ご相談の内容や受講していることを、ご本人の許可なく外に出すことはありません。</span></div>
+      <div class="a">ご相談の内容や受講していることを、ご本人の許可なく外に出すことはありません。</div>
     </details>
-    <p class="note">要決定：「秘密厳守」をどこまで約束するか。写真撮影ができる地域。</p>
   </div>
 </section>
 
