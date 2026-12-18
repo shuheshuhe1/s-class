@@ -104,16 +104,33 @@
   .btn svg { width: 24px; height: 24px; flex-shrink: 0; }
   .btn-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
 
-  /* 2. なぜ選ばれないか */
-  .why p { font-size: 17px; margin-bottom: 14px; }
-  .why .em { font-weight: 900; color: var(--navy); }
+  /* 実績の数字 */
+  .results-title { font-size: 14px; font-weight: 900; text-align: center; margin-top: 24px; }
+  .results { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 0; }
+  .results li { background: var(--navy); color: #fff; border-radius: 8px; padding: 12px 4px; text-align: center; line-height: 1.4; }
+  .results span { display: block; font-size: 12.5px; opacity: .85; }
+  .results b { display: block; font-size: 23px; font-weight: 900; letter-spacing: .02em; }
 
-  /* 3. プログラム */
-  .always { background: #fff; border: 2px solid var(--navy); border-radius: 10px; padding: 16px 18px; margin-bottom: 26px; }
-  .always h3 { font-size: 15px; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
-  .always ul { list-style: none; }
-  .always li { font-size: 15px; padding-left: 1.1em; text-indent: -1.1em; }
-  .always li::before { content: "・"; }
+  /* 2. 受講生から届いた報告 */
+  .voices { list-style: none; display: grid; gap: 36px; }
+  .voice h3 { font-size: 18px; font-weight: 900; line-height: 1.55; margin-bottom: 2px; }
+  .voice .when { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .voice img { width: 100%; max-width: 420px; margin: 0 auto; border-radius: 10px; border: 1px solid var(--line); }
+  .voices-note { margin-top: 26px; }
+
+  /* 4. どうなれるか */
+  .become { list-style: none; }
+  .become .card { background: #fff; border-radius: 10px; border: 1px solid var(--line); padding: 16px 16px 14px; }
+  .become .tag { display: inline-block; font-size: 13px; font-weight: 900; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; background: var(--bg); color: var(--muted); }
+  .become .card.m3 .tag { background: var(--navy); color: #fff; }
+  .become .card.y1 .tag { background: #3a4d73; color: #fff; }
+  .become ul { list-style: none; }
+  .become ul li { font-size: 15px; padding-left: 1.1em; text-indent: -1.1em; }
+  .become ul li::before { content: "・"; }
+  .become .goal { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-weight: 900; color: var(--navy); }
+
+  /* 5. プログラム */
+  .program .tiles { margin-bottom: 8px; }
   .steps { list-style: none; }
   .step { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
   .step-top { background: var(--navy); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
@@ -190,7 +207,7 @@
   <a class="header-cta" href="https://lin.ee/TniNWVB" data-pos="header">無料相談</a>
 </header>
 
-<!-- 1. 最初の画面：共通の絵＋受けられること＋LINE -->
+<!-- 1. 最初の画面：共通の絵＋実績の数字＋LINE -->
 <section class="fv" id="top">
   <div class="wrap">
     <p class="fv-for">仕事で結果を出し、稼いできた男へ。</p>
@@ -206,16 +223,13 @@
       <p><b>指導はすべて、えすし学長が直接。</b>チームに任せません。第1期は10名だけです。</p>
     </div>
 
-    <p class="tiles-title">S-Classで受けられること</p>
-    <ul class="tiles">
-      <li><b>学長との面談</b><span>オンライン60分×6回</span></li>
-      <li><b>チャット相談</b><span>返信は翌日中まで</span></li>
-      <li><b>写真撮影</b><span>S-Photoで1回</span></li>
-      <li><b>服・髪</b><span>予算に合わせた<br>買う物リスト</span></li>
-      <li><b>メッセージ添削</b><span>回数の上限なし</span></li>
-      <li><b>デートの作戦会議</b><span>事前の準備と<br>終わったあとの振り返り</span></li>
+    <!-- 要確認：数字は本人の2026-09-09のXポスト（彼女ができた人は数百名・結婚した人は数十名・親になった人も数十名）から。正確な人数と数え方を本人に確認してから公開する -->
+    <p class="results-title">これまでに教えた男性から届いた報告</p>
+    <ul class="results">
+      <li><span>彼女ができた</span><b>数百名</b></li>
+      <li><span>結婚した</span><b>数十名</b></li>
+      <li><span>親になった</span><b>数十名</b></li>
     </ul>
-    <p class="small" style="margin-top:8px;">※集中3ヶ月の内容です。1年プランは、そのあと付き合ってから関係が落ち着くまで続きます。</p>
 
     <div class="cohort"><strong>第1期　2027年2月1日スタート</strong><br>定員10名・無料相談は1月24日まで</div>
     <a class="btn" href="https://lin.ee/TniNWVB" data-pos="fv">
@@ -226,28 +240,105 @@
   </div>
 </section>
 
-<!-- 2. なぜ選ばれないか -->
-<section class="bg-soft why">
+<!-- 2. 実績：受講生から届いた報告 -->
+<!-- 要確認：掲載の許可（本人たちがLPへの掲載を了承しているか）を確認してから公開する -->
+<section class="bar-top">
   <div class="wrap">
-    <h2 class="head">お金や肩書きは、<br>出会うまでの入口。</h2>
-    <p>稼いでいれば、会うところまではいける。<br>でも、本命に選ばれるかどうかは、そこでは決まりません。</p>
-    <p>決め手は、会った瞬間の印象と、会話と、近づき方。</p>
-    <p class="em">仕事で結果を出してきたように、恋愛にも、結果が出るやり方があります。</p>
+    <h2 class="head-bar">受講生から届いた報告</h2>
+    <ul class="voices">
+      <li class="voice">
+        <h3>年末の相談から、付き合って、結婚へ</h3>
+        <p class="when">2026年9月の報告</p>
+        <img src="image/voice-marriage-2026.webp" alt="受講生からのLINE。年末のアドバイスのあと付き合い、結婚することになった、面談で決めた目標を達成できたという報告" width="880" height="930" loading="lazy">
+      </li>
+      <li class="voice">
+        <h3>彼女との別れ話を相談。<br>その日のうちに、想いを伝えられた</h3>
+        <p class="when">2025年4月の報告</p>
+        <img src="image/voice-relationship-2025.webp" alt="受講生からのLINE。彼女との別れ話を電話で相談したあと、自分の想いを伝えてうまくいったという報告" width="880" height="753" loading="lazy">
+      </li>
+      <li class="voice">
+        <h3>教えていた男から、<br>息子が生まれた報告</h3>
+        <p class="when">受講生からの報告</p>
+        <img src="image/voice-son-born.webp" alt="受講生からのLINE。息子が生まれたという報告と、親子でこぶしを合わせた写真" width="880" height="1071" loading="lazy">
+      </li>
+    </ul>
+    <p class="small voices-note">※以前の講座「S氏クラス」の受講生から届いたLINEです。画像の中の「S氏」は、えすし学長の以前の名前です。一部をぼかしています。</p>
   </div>
 </section>
 
-<!-- 3. 何をするか -->
-<section class="bar-top">
+<!-- 3. 誰が教えるか（学長のビフォーアフター） -->
+<section class="bg-soft who">
   <div class="wrap">
-    <h2 class="head-bar">何をするか</h2>
-
-    <div class="always">
-      <h3>期間中ずっと</h3>
-      <ul>
-        <li>学長との面談：オンライン60分×6回（2週に1回）</li>
-        <li>チャット相談：いつでも送れて、返信は翌日中まで</li>
-      </ul>
+    <h2 class="head">教えるのは、<br>えすし学長です。</h2>
+    <div class="ba">
+      <figure><img src="image/esushi-2020.webp" alt="2020年のえすし学長" width="300" height="300" loading="lazy"><figcaption>2020年</figcaption></figure>
+      <div class="to" aria-hidden="true">→</div>
+      <figure><img src="image/esushi-now.webp" alt="いまのえすし学長" width="300" height="300" loading="lazy"><figcaption>いま</figcaption></figure>
     </div>
+    <p class="who-name">えすし学長</p>
+    <p class="who-role">S-Class 学長／株式会社esusi 代表取締役</p>
+    <p>2020年8月。学歴もない、人脈もない、金もない。鏡の前の自分に、自信がなかった。</p>
+    <p>外見を変え、会話を変え、断られても動き続けた。いま、隣には妻と娘がいます。</p>
+    <p>お金がなかったころに身につけたのは、お金に頼らずに選ばれるやり方でした。それを、いま稼いでいる男たちに、直接渡します。</p>
+    <ul class="facts">
+      <li>Xのフォロワー<b>約2万人</b></li>
+      <li>S-Class始動のXポスト（2026年4月）<b>179万回表示</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. どうなれるか -->
+<section>
+  <div class="wrap">
+    <h2 class="head">S-Classで、<br>目指すところ。</h2>
+    <ol class="become">
+      <li class="card now">
+        <span class="tag">いま</span>
+        <ul>
+          <li>会える相手はいる。でも、本気で好きになれる人がいない。</li>
+          <li>好きな人の前だと、仕事のようには動けない。</li>
+        </ul>
+      </li>
+      <li class="arrow" aria-hidden="true">▼▼▼</li>
+      <li class="card m3">
+        <span class="tag">3ヶ月後（集中3ヶ月）</span>
+        <ul>
+          <li>服・髪・写真が整って、会いたい人に会える。</li>
+          <li>本命だと思える人と、デートを重ねる。</li>
+          <li>自分から気持ちを伝える。</li>
+        </ul>
+        <p class="goal">ゴール：本命の彼女ができる</p>
+      </li>
+      <li class="arrow" aria-hidden="true">▼▼▼</li>
+      <li class="card y1">
+        <span class="tag">1年後（1年プラン）</span>
+        <ul>
+          <li>付き合ってからの迷いも、そのつど学長に相談できる。</li>
+          <li>関係が落ち着くまで、一緒に進める。</li>
+        </ul>
+        <p class="goal">ゴール：本命との関係が落ち着く</p>
+      </li>
+    </ol>
+    <p class="small" style="margin-top:14px;">※目指すゴールです。交際などの結果を約束するものではありません。</p>
+    <!-- 受講生のビフォーアフター（S-Photoの撮影前後など）は、写っている人の許可が取れてから足す（空の枠は出さない） -->
+  </div>
+</section>
+
+<!-- 5. プログラム -->
+<section class="bar-top program">
+  <div class="wrap">
+    <h2 class="head-bar">プログラム</h2>
+
+    <p class="tiles-title">集中3ヶ月で受けられること</p>
+    <ul class="tiles">
+      <li><b>学長との面談</b><span>オンライン60分×6回<br>（2週に1回）</span></li>
+      <li><b>チャット相談</b><span>返信は翌日中まで</span></li>
+      <li><b>写真撮影</b><span>S-Photoで1回</span></li>
+      <li><b>服・髪</b><span>予算に合わせた<br>買う物リスト</span></li>
+      <li><b>メッセージ添削</b><span>回数の上限なし</span></li>
+      <li><b>デートの作戦会議</b><span>事前の準備と<br>終わったあとの振り返り</span></li>
+    </ul>
+    <p class="small" style="margin-bottom:26px;">※1年プランは、そのあと付き合ってから関係が落ち着くまで続きます。</p>
 
     <ol class="steps">
       <li class="step">
@@ -287,29 +378,6 @@
       </li>
     </ol>
     <p class="promise">※女性を下げる言葉やテクニックは教えません。目指すのは、本命に選ばれることだけです。</p>
-  </div>
-</section>
-
-<!-- 4. 撮影の例：S-Photoの実例は、写っている人の許可が取れてから足す（空の枠は出さない） -->
-
-<!-- 5. 誰が教えるか -->
-<section class="bg-soft who">
-  <div class="wrap">
-    <h2 class="head">教えるのは、<br>えすし学長です。</h2>
-    <div class="ba">
-      <figure><img src="image/esushi-2020.webp" alt="2020年のえすし学長" width="300" height="300" loading="lazy"><figcaption>2020年</figcaption></figure>
-      <div class="to" aria-hidden="true">→</div>
-      <figure><img src="image/esushi-now.webp" alt="いまのえすし学長" width="300" height="300" loading="lazy"><figcaption>いま</figcaption></figure>
-    </div>
-    <p class="who-name">えすし学長</p>
-    <p class="who-role">S-Class 学長／株式会社esusi 代表取締役</p>
-    <p>2020年8月。学歴もない、人脈もない、金もない。鏡の前の自分に、自信がなかった。</p>
-    <p>外見を変え、会話を変え、断られても動き続けた。いま、隣には妻と娘がいます。</p>
-    <p>お金がなかったころに身につけたのは、お金に頼らずに選ばれるやり方でした。それを、いま稼いでいる男たちに、直接渡します。</p>
-    <ul class="facts">
-      <li>Xのフォロワー<b>約2万人</b></li>
-      <li>S-Class始動のXポスト（2026年4月）<b>179万回表示</b></li>
-    </ul>
   </div>
 </section>
 
