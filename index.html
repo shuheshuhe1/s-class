@@ -25,7 +25,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -83,7 +83,7 @@
   @media (min-width: 720px) { section.bar-top { padding-top: 64px; } .head-bar { margin: 0 0 32px; border-radius: 6px; } }
 
   /* ヘッダー */
-  .top-band { background: var(--navy); }
+  .top-band { background: #070b16; border-bottom: 1px solid rgba(217,181,106,.25); }
   .site-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; max-width: 680px; margin: 0 auto; }
   .logo { text-decoration: none; display: flex; align-items: baseline; gap: 8px; color: #fff; }
   .logo b { font-size: 22px; font-weight: 900; letter-spacing: .02em; }
@@ -104,6 +104,52 @@
   .coach-chip img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
   .coach-chip p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.85); }
   .coach-chip b { display: block; font-size: 15px; color: #fff; }
+
+
+  /* 1'. 最初の画面（高級感版 2026-12-19）：深い紺に金。写真は使わず、ロゴと文字で見せる */
+  .fv-lux { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 22px 0 40px;
+    background:
+      radial-gradient(110% 55% at 50% 0%, rgba(217,181,106,.20), rgba(217,181,106,0) 62%),
+      radial-gradient(70% 40% at 0% 78%, rgba(120,140,190,.10), rgba(120,140,190,0) 70%),
+      radial-gradient(60% 35% at 100% 48%, rgba(255,255,255,.05), rgba(255,255,255,0) 70%),
+      linear-gradient(180deg, #070b16 0%, #0a1224 100%); }
+  .fv-lux::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .fv-lux::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #6e5122, #e9cf8a 28%, #b08840 52%, #f5e2a8 74%, #6e5122); }
+  .fv-lux .wrap { position: relative; z-index: 1; }
+  .gold-text { background: linear-gradient(180deg, #fff3c9 0%, #ecd08a 34%, #c0913f 52%, #f1d590 70%, #a97c31 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .fv-emblem { width: 96px; height: 96px; margin: 0 auto 8px; filter: drop-shadow(0 0 18px rgba(217,181,106,.25)); }
+  .fv-lux .fv-for { display: inline-block; font-family: 'Shippori Mincho B1', var(--serif); font-weight: 700; font-size: 15px; color: #fff; letter-spacing: .08em; padding: 5px 16px; margin-bottom: 14px; border-style: solid; border-width: 1px 0; border-image: linear-gradient(90deg, rgba(217,181,106,0), #d9b56a 22%, #d9b56a 78%, rgba(217,181,106,0)) 1; }
+  .fv-lux h1 { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: clamp(46px, 13.2vw, 68px); line-height: 1.22; letter-spacing: .03em; margin-bottom: 14px; }
+  .fv-lux h1 > span { display: block; }
+  .fv-lux h1 .k { font-size: .8em; }
+  .fv-lux h1 .l1 { text-shadow: 0 2px 20px rgba(0,0,0,.5); }
+  .fv-lux h1 .l2 { filter: drop-shadow(0 2px 14px rgba(0,0,0,.45)); }
+  .fv-tag { display: flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: clamp(17px, 4.8vw, 21px); letter-spacing: .12em; margin-bottom: 2px; }
+  .fv-tag::before, .fv-tag::after { content: ""; flex: 0 0 34px; height: 1px; background: linear-gradient(90deg, rgba(217,181,106,0), #d9b56a); }
+  .fv-tag::after { transform: scaleX(-1); }
+  .fv-lux .fv-sub { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 700; font-size: 15px; color: rgba(255,255,255,.88); letter-spacing: .06em; margin-bottom: 22px; }
+  .fv-lux .formula-label { color: rgba(255,255,255,.7); font-size: 12.5px; margin-bottom: 8px; }
+  .fv-lux .formula { margin-bottom: 20px; }
+  .fv-lux .formula span { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; border: 1px solid transparent; border-radius: 4px; padding: 12px 4px; color: #fff;
+    background: linear-gradient(180deg, #131c33, #0a1121) padding-box, linear-gradient(135deg, #f5e2a8, #8e6a2d 45%, #f5e2a8 75%, #8e6a2d) border-box; }
+  .fv-lux .formula i { color: #d9b56a; font-weight: 400; }
+  .fv-lux .results-title { font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,.75); margin-top: 0; letter-spacing: .04em; }
+  .fv-lux .results { gap: 0; margin-top: 6px; }
+  .fv-lux .results li { background: none; border: 0; border-radius: 0; padding: 4px 2px; position: relative; }
+  .fv-lux .results li + li::before { content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 1px; background: linear-gradient(180deg, rgba(217,181,106,0), #d9b56a, rgba(217,181,106,0)); }
+  .fv-lux .results span { font-size: 12px; opacity: .8; }
+  .fv-lux .results b { display: inline; font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: 38px; line-height: 1.15; letter-spacing: 0; }
+  .fv-lux .results small { font-size: 12px; font-weight: 700; margin-left: 2px; color: rgba(255,255,255,.9); }
+  .fv-lux .results-note { font-size: 11px; text-align: center; margin: 2px 0 18px; color: rgba(255,255,255,.5); }
+  .fv .btn-lux { flex-direction: column; gap: 4px; padding: 9px 16px 13px; border: 2px solid transparent; box-shadow: 0 4px 18px rgba(6,199,85,.25), 0 0 0 1px rgba(0,0,0,.3);
+    background: linear-gradient(180deg, #2bd775, #06b14d) padding-box, linear-gradient(135deg, #f8e7b0, #a8782f 40%, #f8e7b0 70%, #a8782f) border-box; }
+  .btn-label { background: #fff; color: #05a548; font-size: 12px; font-weight: 900; line-height: 1.6; padding: 1px 12px; border-radius: 3px; letter-spacing: .02em; }
+  .btn-main { display: flex; align-items: center; gap: 10px; font-size: 19px; letter-spacing: .04em; }
+  .fv-lux .btn-note { color: rgba(255,255,255,.7); font-size: 12.5px; line-height: 1.8; }
+  .fv-lower { margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(217,181,106,.3); text-align: left; }
+  .fv-lead { font-size: 15px; color: rgba(255,255,255,.9); text-align: center; margin-bottom: 4px; }
+  .fv-lux .coach-chip { border-color: rgba(217,181,106,.45); background: rgba(255,255,255,.03); margin-bottom: 0; }
 
   /* 実績の数字 */
   .results-title { font-size: 14px; font-weight: 900; text-align: center; margin-top: 24px; }
@@ -289,40 +335,41 @@
 
 <!-- 1. 最初の画面：「変わりたいを、変わったに。」（2026-04の最初のLPのキャッチ。2026-12-19 本人「当初のでいい気がする」）＋人生のパートナー＋方程式＋実績＋LINE -->
 <!-- 3つの名前「男磨き・魅せ方・場数」は、本人の理論（本質的な魅力×魅力伝達スキル×試行回数）に付けた呼び名。2026-12-19 本人が「魅せ方」に決定 -->
-<section class="fv dark" id="top">
+<section class="fv fv-lux" id="top">
   <div class="wrap">
+    <img class="fv-emblem" src="image/sclass_white.webp" alt="S-Class" width="600" height="600">
     <p class="fv-for">人生のパートナーを見つけたい男性へ</p>
-    <h1>変わりたいを、<br>変わったに。</h1>
-    <p class="fv-sub">一生をともにする人に出会うための、<br>男の婚活・恋愛コンサル「S-Class」</p>
+    <h1><span class="l1">変<span class="k">わりたいを、</span></span><span class="l2 gold-text">変<span class="k">わったに。</span></span></h1>
+    <p class="fv-tag"><span class="gold-text">男の婚活・恋愛コンサル</span></p>
+    <p class="fv-sub">一生をともにする人に、出会うために。</p>
 
     <p class="formula-label">S-Classで鍛えるのは、この3つ</p>
     <div class="formula" aria-label="男磨き かける 魅せ方 かける 場数">
       <span>男磨き</span><i>×</i><span>魅せ方</span><i>×</i><span>場数</span>
     </div>
-    <div class="fv-lead">
-      <p>マッチングアプリを中心に、出会いから交際まで。3つを、学長が直接鍛えます。</p>
-    </div>
-
-    <div class="coach-chip">
-      <img src="image/esushi-coach.webp" alt="S-Class学長・えすし" width="56" height="56">
-      <p><b>指導はすべて、えすし学長が直接。</b>チームに任せません。第1期は10名だけです。</p>
-    </div>
 
     <!-- 数字：本人の申告（2026-12-18「彼女ができた76名・結婚21名・親になった11名、かな多分」）を、確実な下限に切り下げて「以上」で表示。根拠（報告の一覧）がそろえば正確な数に直す -->
     <p class="results-title">これまでに教えた男性から届いた報告</p>
     <ul class="results">
-      <li><span>彼女ができた</span><b>70<small>名以上</small></b></li>
-      <li><span>結婚した</span><b>20<small>名以上</small></b></li>
-      <li><span>親になった</span><b>10<small>名以上</small></b></li>
+      <li><span>彼女ができた</span><b class="gold-text">70</b><small>名以上</small></li>
+      <li><span>結婚した</span><b class="gold-text">20</b><small>名以上</small></li>
+      <li><span>親になった</span><b class="gold-text">10</b><small>名以上</small></li>
     </ul>
     <p class="results-note">2026年12月時点</p>
 
-    <div class="cohort"><strong>第1期　2027年2月1日スタート</strong><br>定員10名・無料相談は1月24日まで</div>
-    <a class="btn" href="https://lin.ee/TniNWVB" data-pos="fv">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.95 3.55 7.26 8.35 7.89.33.07.77.22.88.5.1.26.07.66.03.92l-.14.85c-.04.26-.2 1 .88.55 1.08-.46 5.84-3.44 7.97-5.89C21.4 14.18 22 12.66 22 11c0-4.42-4.48-8-10-8z"/></svg>
-      LINEで無料相談する
+    <a class="btn btn-lux" href="https://lin.ee/TniNWVB" data-pos="fv">
+      <span class="btn-label">第1期 2027年2月1日スタート・定員10名</span>
+      <span class="btn-main"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.95 3.55 7.26 8.35 7.89.33.07.77.22.88.5.1.26.07.66.03.92l-.14.85c-.04.26-.2 1 .88.55 1.08-.46 5.84-3.44 7.97-5.89C21.4 14.18 22 12.66 22 11c0-4.42-4.48-8-10-8z"/></svg>LINEで無料相談する</span>
     </a>
-    <p class="btn-note">友だち追加して「相談希望」と送るだけ。相談だけでも大丈夫です。</p>
+    <p class="btn-note">友だち追加して「相談希望」と送るだけ。<br>無料相談は2027年1月24日まで。</p>
+
+    <div class="fv-lower">
+      <p class="fv-lead">マッチングアプリを中心に、出会いから交際まで。<br>3つを、学長が直接鍛えます。</p>
+      <div class="coach-chip">
+        <img src="image/esushi-coach.webp" alt="S-Class学長・えすし" width="56" height="56">
+        <p><b>指導はすべて、えすし学長が直接。</b>チームに任せません。第1期は10名だけです。</p>
+      </div>
+    </div>
   </div>
 </section>
 
