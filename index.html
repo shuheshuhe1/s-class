@@ -107,16 +107,17 @@
 
 
   /* 1'. 最初の画面（高級感版 2026-12-19）：深い紺に金。写真は使わず、ロゴと文字で見せる */
-  .fv-lux { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 22px 0 40px;
+  .fv-lux, .lux-bg { position: relative; overflow: hidden; color: #fff;
     background:
       radial-gradient(110% 55% at 50% 0%, rgba(217,181,106,.20), rgba(217,181,106,0) 62%),
       radial-gradient(70% 40% at 0% 78%, rgba(120,140,190,.10), rgba(120,140,190,0) 70%),
       radial-gradient(60% 35% at 100% 48%, rgba(255,255,255,.05), rgba(255,255,255,0) 70%),
       linear-gradient(180deg, #070b16 0%, #0a1224 100%); }
-  .fv-lux::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: soft-light;
+  .fv-lux { text-align: center; padding: 22px 0 40px; }
+  .fv-lux::before, .lux-bg::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: soft-light;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .fv-lux::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #6e5122, #e9cf8a 28%, #b08840 52%, #f5e2a8 74%, #6e5122); }
-  .fv-lux .wrap { position: relative; z-index: 1; }
+  .fv-lux .wrap, .lux-bg > .wrap { position: relative; z-index: 1; }
   .gold-text { background: linear-gradient(180deg, #fff3c9 0%, #ecd08a 34%, #c0913f 52%, #f1d590 70%, #a97c31 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .fv-emblem { width: 96px; height: 96px; margin: 0 auto 8px; filter: drop-shadow(0 0 18px rgba(217,181,106,.25)); }
   .fv-lux .fv-for { display: inline-block; font-family: 'Shippori Mincho B1', var(--serif); font-weight: 700; font-size: 15px; color: #fff; letter-spacing: .08em; padding: 5px 16px; margin-bottom: 14px; border-style: solid; border-width: 1px 0; border-image: linear-gradient(90deg, rgba(217,181,106,0), #d9b56a 22%, #d9b56a 78%, rgba(217,181,106,0)) 1; }
@@ -142,7 +143,7 @@
   .fv-lux .results b { display: inline; font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: 38px; line-height: 1.15; letter-spacing: 0; }
   .fv-lux .results small { font-size: 12px; font-weight: 700; margin-left: 2px; color: rgba(255,255,255,.9); }
   .fv-lux .results-note { font-size: 11px; text-align: center; margin: 2px 0 18px; color: rgba(255,255,255,.5); }
-  .fv .btn-lux { flex-direction: column; gap: 4px; padding: 9px 16px 13px; border: 2px solid transparent; box-shadow: 0 4px 18px rgba(6,199,85,.25), 0 0 0 1px rgba(0,0,0,.3);
+  .btn.btn-lux { flex-direction: column; gap: 4px; padding: 9px 16px 13px; border: 2px solid transparent; box-shadow: 0 4px 18px rgba(6,199,85,.25), 0 0 0 1px rgba(0,0,0,.3);
     background: linear-gradient(180deg, #2bd775, #06b14d) padding-box, linear-gradient(135deg, #f8e7b0, #a8782f 40%, #f8e7b0 70%, #a8782f) border-box; }
   .btn-label { background: #fff; color: #05a548; font-size: 12px; font-weight: 900; line-height: 1.6; padding: 1px 12px; border-radius: 3px; letter-spacing: .02em; }
   .btn-main { display: flex; align-items: center; gap: 10px; font-size: 19px; letter-spacing: .04em; }
@@ -150,6 +151,14 @@
   .fv-lower { margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(217,181,106,.3); text-align: left; }
   .fv-lead { font-size: 15px; color: rgba(255,255,255,.9); text-align: center; margin-bottom: 4px; }
   .fv-lux .coach-chip { border-color: rgba(217,181,106,.45); background: rgba(255,255,255,.03); margin-bottom: 0; }
+
+  /* 1''. 暗い部分も最初の画面にそろえる（2026-12-20 本人「この方向でいく」） */
+  .lux-bg::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, rgba(217,181,106,0), #d9b56a 25%, #f5e2a8 50%, #d9b56a 75%, rgba(217,181,106,0)); }
+  .lux-bg .head { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; letter-spacing: .04em; }
+  .lux-bg .formula-big span { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; color: #fff; border: 1px solid transparent; border-radius: 4px;
+    background: linear-gradient(180deg, #131c33, #0a1121) padding-box, linear-gradient(135deg, #f5e2a8, #8e6a2d 45%, #f5e2a8 75%, #8e6a2d) border-box; }
+  .lux-bg .formula-big i { color: #d9b56a; font-weight: 400; }
+  .final.lux-bg .btn { margin-top: 4px; }
 
   /* 実績の数字 */
   .results-title { font-size: 14px; font-weight: 900; text-align: center; margin-top: 24px; }
@@ -394,10 +403,10 @@
 
 <!-- 3. S-Classの方程式（本人の理論、2026-12-19） -->
 <!-- 「ポケモンのタイプ相性」は売り場のページなので作品名を出さず「ゲームのタイプ相性」に。「ガチャを回す」は女性をガチャにたとえる形になるので、LPでは「打席に立つ」に言いかえた -->
-<section class="dark theory">
+<section class="dark theory lux-bg">
   <div class="wrap">
     <p class="eyebrow">S-Classの方程式</p>
-    <h2 class="head">人生のパートナーに<br>選ばれるかは、<br>この<span class="gold">掛け算</span>で決まる。</h2>
+    <h2 class="head">人生のパートナーに<br>選ばれるかは、<br>この<span class="gold-text">掛け算</span>で決まる。</h2>
     <div class="formula-big" aria-label="男磨き かける 魅せ方 かける 場数">
       <span>男磨き</span><i>×</i><span>魅せ方</span><i>×</i><span>場数</span>
     </div>
@@ -724,14 +733,14 @@
 </section>
 
 <!-- 最後（最初のLPの「1年後の自分に」を生かす） -->
-<section class="final dark" id="line">
+<section class="final dark lux-bg" id="line">
   <div class="wrap">
-    <h2 class="head">1年後の自分に、<br><span class="nw">「あの時動いてよかった」</span><br>と言わせよう。</h2>
+    <h2 class="head">1年後の自分に、<br><span class="nw gold-text">「あの時動いてよかった」</span><br>と言わせよう。</h2>
     <p class="later">恋愛に「ちょうどいいタイミング」は、やってきません。<br>「仕事が落ち着いたら」「もう少し痩せたら」——<br>そうやって、また1年が過ぎていきます。</p>
     <p>第1期の無料相談は、2027年1月24日まで。<br>定員10名に達したら、そこで締め切ります。</p>
-    <a class="btn" href="https://lin.ee/TniNWVB" data-pos="final">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.95 3.55 7.26 8.35 7.89.33.07.77.22.88.5.1.26.07.66.03.92l-.14.85c-.04.26-.2 1 .88.55 1.08-.46 5.84-3.44 7.97-5.89C21.4 14.18 22 12.66 22 11c0-4.42-4.48-8-10-8z"/></svg>
-      LINEで無料相談する
+    <a class="btn btn-lux" href="https://lin.ee/TniNWVB" data-pos="final">
+      <span class="btn-label">第1期 2027年2月1日スタート・定員10名</span>
+      <span class="btn-main"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.95 3.55 7.26 8.35 7.89.33.07.77.22.88.5.1.26.07.66.03.92l-.14.85c-.04.26-.2 1 .88.55 1.08-.46 5.84-3.44 7.97-5.89C21.4 14.18 22 12.66 22 11c0-4.42-4.48-8-10-8z"/></svg>LINEで無料相談する</span>
     </a>
     <p class="btn-note">相談だけでも大丈夫です。</p>
   </div>
