@@ -24,6 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://s-class-program.com/image/ogp-sclass.jpg">
 
+<link rel="preload" as="image" href="./image/fv-wedding.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet">
@@ -129,6 +130,18 @@
   .fv-lux::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #6e5122, #e9cf8a 28%, #b08840 52%, #f5e2a8 74%, #6e5122); }
   .fv-lux .wrap, .lux-bg > .wrap { position: relative; z-index: 1; }
   .gold-text { background: linear-gradient(180deg, #fff3c9 0%, #ecd08a 34%, #c0913f 52%, #f1d590 70%, #a97c31 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* 最初の画面の写真（2026-12-20）：結婚式の写真から紺へつなぐ */
+  .fv-lux.has-photo { padding-top: 0;
+    background:
+      radial-gradient(70% 40% at 0% 78%, rgba(120,140,190,.10), rgba(120,140,190,0) 70%),
+      radial-gradient(60% 35% at 100% 48%, rgba(255,255,255,.05), rgba(255,255,255,0) 70%),
+      linear-gradient(180deg, #070b16 0%, #0a1224 100%); }
+  .fv-lux.has-photo::before { z-index: 1; }
+  .fv-photo { position: relative; height: 430px; background: #0a1224 url(image/fv-wedding.webp) 52% 22% / cover no-repeat; }
+  .fv-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,11,22,.05) 0%, rgba(7,11,22,0) 28%, rgba(7,11,22,.55) 58%, rgba(7,11,22,.92) 82%, #070b16 100%); }
+  .fv-photo-text { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 2; text-align: center; padding: 0 22px; }
+  .fv-photo-note { position: absolute; top: 8px; right: 10px; z-index: 2; font-size: 10px; line-height: 1.4; color: rgba(255,255,255,.85); text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+  @media (min-width: 720px) { .fv-photo { height: 560px; background-position: 50% 30%; } }
   .fv-emblem { width: 96px; height: 96px; margin: 0 auto 8px; filter: drop-shadow(0 0 18px rgba(217,181,106,.25)); }
   .fv-lux .fv-for { display: inline-block; font-family: 'Shippori Mincho B1', var(--serif); font-weight: 700; font-size: 15px; color: #fff; letter-spacing: .08em; padding: 5px 16px; margin-bottom: 14px; border-style: solid; border-width: 1px 0; border-image: linear-gradient(90deg, rgba(217,181,106,0), #d9b56a 22%, #d9b56a 78%, rgba(217,181,106,0)) 1; }
   .fv-lux h1 { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: clamp(46px, 13.2vw, 68px); line-height: 1.22; letter-spacing: .03em; margin-bottom: 14px; }
@@ -471,11 +484,16 @@
 
 <!-- 1. 最初の画面：「変わりたいを、変わったに。」（2026-04の最初のLPのキャッチ。2026-12-19 本人「当初のでいい気がする」）＋人生のパートナー＋方程式＋実績＋LINE -->
 <!-- 3つの名前「男磨き・魅せ方・場数」は、本人の理論（本質的な魅力×魅力伝達スキル×試行回数）に付けた呼び名。2026-12-19 本人が「魅せ方」に決定 -->
-<section class="fv fv-lux" id="top">
+<!-- 2026-12-20 本人「旧FV結構よかった」「この画像だけはなんか使った方がいい」→ 最初のLPの結婚式の写真を上に置き、紺につなぐ（見本B、本人「Bでいく」）。写真のふたりはモデルなので「写真はイメージです」を入れる -->
+<section class="fv fv-lux has-photo" id="top">
+  <div class="fv-photo" role="img" aria-label="チャペルで向き合う新郎新婦（イメージ）">
+    <p class="fv-photo-note">※写真はイメージです</p>
+    <div class="fv-photo-text">
+      <p class="fv-for">人生のパートナーを見つけたい男性へ</p>
+      <h1><span class="l1">変<span class="k">わりたいを、</span></span><span class="l2 gold-text">変<span class="k">わったに。</span></span></h1>
+    </div>
+  </div>
   <div class="wrap">
-    <img class="fv-emblem" src="image/sclass_white.webp" alt="S-Class" width="600" height="600">
-    <p class="fv-for">人生のパートナーを見つけたい男性へ</p>
-    <h1><span class="l1">変<span class="k">わりたいを、</span></span><span class="l2 gold-text">変<span class="k">わったに。</span></span></h1>
     <p class="fv-tag"><span class="gold-text">男の婚活・恋愛コンサル</span></p>
     <p class="fv-sub">一生をともにする人に、出会うために。</p>
 
