@@ -37,10 +37,13 @@
     {"@type": "Question", "name": "恋愛の本や動画で勉強しても、変わりませんでした。", "acceptedAnswer": {"@type": "Answer", "text": "独学でいちばん難しいのは、自分のどこが詰まっているかを、自分で見つけることです。S-Classは最初の面談で3つを測り、いちばん低いところから直します。"}},
     {"@type": "Question", "name": "女性を口説くテクニックを教えるところですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。テクニックだけでは選ばれません。鍛えるのは、男磨き・魅せ方・場数の3つです。女性を下げる言葉やテクニックは教えません。家族に胸を張れる恋愛だけを教えます。"}},
     {"@type": "Question", "name": "40代でも受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "年齢の制限はありません。今の年齢と状況に合わせて、作戦を立てます。"}},
-    {"@type": "Question", "name": "仕事が忙しくても続けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "オンラインで完結し、相談はチャットが中心です。面談の日時は、平日の夜や土日も含めて相談して決められます。"}},
+    {"@type": "Question", "name": "仕事が忙しくても続けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "オンラインで完結し、相談はチャットが中心です。面談の日時は、平日の夜や土日も含めて相談して決められます。忙しい人ほど、遠回りする時間はありません。だから最初に、どこから直すかを決めます。"}},
     {"@type": "Question", "name": "地方に住んでいても受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "面談とチャットはオンラインなので、全国から受けられます。写真撮影の場所と日程は、無料相談で相談して決めます。バーの紹介は都内だけです。"}},
     {"@type": "Question", "name": "周りに知られずに受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "相談の内容や、受講していることを、ご本人の許可なく外に出すことはありません。"}},
     {"@type": "Question", "name": "無料相談で、しつこく勧誘されませんか？", "acceptedAnswer": {"@type": "Answer", "text": "されません。合わないと思ったら、その場でお断りいただいて大丈夫です。"}},
+    {"@type": "Question", "name": "料金が高いと感じます。", "acceptedAnswer": {"@type": "Answer", "text": "安い金額ではありません。だからこそ、無料相談で合うかどうかを確かめてから決めてください。お申込みから8日以内なら、全額を返金します。1年プランは、月あたり約4.6万円です。"}},
+    {"@type": "Question", "name": "もう少し考えてから決めたいです。", "acceptedAnswer": {"@type": "Answer", "text": "大丈夫です。無料相談は、考えるための材料を持ち帰る場です。その場で決めなくてかまいません。ただ、第1期は定員10名で、無料相談は2027年1月24日までです。"}},
+    {"@type": "Question", "name": "家族や友人に相談してから決めたいです。", "acceptedAnswer": {"@type": "Answer", "text": "大丈夫です。無料相談で聞いた内容や料金を持ち帰って、相談してから決めてください。"}},
     {"@type": "Question", "name": "途中でやめたくなったら？", "acceptedAnswer": {"@type": "Answer", "text": "お申込みから8日以内なら、全額を返金します。それ以降に途中でやめる場合は、集中3ヶ月分と、過ぎた月の分を引いて返金します（集中3ヶ月プランは、8日を過ぎると返金はありません）。くわしいルールは、お申込みの前に書面でご説明します。"}}
   ]
 }
@@ -294,6 +297,44 @@
   .takeaway b { display: block; font-size: 17px; font-weight: 900; color: var(--navy); line-height: 1.5; }
   .takeaway span { display: block; font-size: 14px; color: var(--muted); line-height: 1.7; }
   .flow-title { font-family: var(--serif); font-size: 22px; font-weight: 900; margin: 40px 0 14px; }
+
+  /* 8'. このまま1年、同じやり方を続けたら？（2026-12-20 プルデンシャルの考え方：放っておいた未来と、解決した未来を想像してもらう） */
+  .future .head { margin-bottom: 22px; }
+  .ask { list-style: none; counter-reset: q; margin-bottom: 28px; }
+  .ask li { counter-increment: q; position: relative; padding: 12px 0 12px 44px; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 16px; font-weight: 700; line-height: 1.7; color: #fff; }
+  .ask li::before { content: counter(q); position: absolute; left: 0; top: 13px; width: 28px; height: 28px; border: 1px solid #d9b56a; border-radius: 50%; color: #d9b56a; font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: 14px; display: grid; place-items: center; box-sizing: border-box; }
+  .fork { display: grid; gap: 12px; }
+  @media (min-width: 640px) { .fork { grid-template-columns: 1fr 1fr; } }
+  .fork-card { border-radius: 8px; padding: 16px 16px 14px; }
+  .fork-card.stay { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.16); }
+  .fork-card.go { border: 1px solid transparent; background: linear-gradient(180deg, #131c33, #0a1121) padding-box, linear-gradient(135deg, #f5e2a8, #8e6a2d 45%, #f5e2a8 75%, #8e6a2d) border-box; }
+  .fork-tag { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: 18px; margin-bottom: 8px; }
+  .fork-card.stay .fork-tag { color: rgba(255,255,255,.6); }
+  .fork-card.go .fork-tag { color: #ecd08a; }
+  .fork-card ul { list-style: none; }
+  .fork-card li { font-size: 15px; line-height: 1.75; padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 4px; }
+  .fork-card li::before { content: "・"; }
+  .fork-card.stay li { color: rgba(255,255,255,.62); }
+  .fork-card.go li { color: #fff; }
+  .fork-answer { margin-top: 26px; text-align: center; font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: clamp(18px, 4.8vw, 22px); line-height: 1.7; color: #fff; }
+
+  /* 9'. 向いている人・向いていない人（2026-12-20 プルデンシャルの CLOSE の「Can You Qualify?」：条件を先に示す） */
+  .fit { display: grid; gap: 12px; }
+  .fit-box { background: #fff; border-radius: 10px; padding: 16px 16px 12px; border: 1px solid var(--line); }
+  .fit-box.yes { border: 2px solid var(--navy); }
+  .fit-box h3 { font-family: var(--serif); font-weight: 900; font-size: 18px; color: var(--navy); margin-bottom: 8px; }
+  .fit-box.no h3 { color: var(--muted); }
+  .fit-box ul { list-style: none; }
+  .fit-box li { position: relative; padding: 8px 0 8px 32px; font-size: 15.5px; font-weight: 700; line-height: 1.6; border-top: 1px dashed var(--line); }
+  .fit-box li:first-child { border-top: 0; }
+  .fit-box.yes li::before { content: ""; position: absolute; left: 2px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border: 2px solid var(--navy); border-radius: 50%; box-sizing: border-box; }
+  .fit-box.no li { color: var(--muted); font-weight: 400; }
+  .fit-box.no li::before, .fit-box.no li::after { content: ""; position: absolute; left: 10px; top: 50%; width: 2px; height: 18px; margin-top: -9px; background: #b9bfca; transform: rotate(45deg); }
+  .fit-box.no li::after { transform: rotate(-45deg); }
+  .fit-note { margin-top: 14px; }
+
+  /* 10'. 料金の前のひとこと（2026-12-20：値段の前に、本人にとっての価値を考えてもらう） */
+  .price-lead { font-family: var(--serif); font-weight: 700; font-size: 16.5px; line-height: 2; text-align: center; margin-bottom: 26px; color: var(--navy); }
 
   /* 4. 出会いの場 */
   .places { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -738,6 +779,38 @@
   </div>
 </section>
 
+<!-- 8'. このまま1年、同じやり方を続けたら？（2026-12-20 本人が貼ったプルデンシャルの営業研修のまとめ：現状と理想の差をはっきりさせ、放っておいた未来と解決した未来を想像してもらう。質問は面談の「現状把握・理想・ニード喚起」をLPで自分に問う形にしたもの） -->
+<section class="dark lux-bg future">
+  <div class="wrap">
+    <p class="eyebrow">少しだけ、考えてみてください</p>
+    <h2 class="head">このまま1年、<br>同じやり方を<br>続けたら？</h2>
+    <ol class="ask">
+      <li>この半年で、何人の女性と出会い、何人と2回目のデートに行けましたか？</li>
+      <li>どんな人と、どんな関係を築きたいですか？</li>
+      <li>今のやり方をあと1年続けたら、その理想に、どれくらい近づけそうですか？</li>
+    </ol>
+    <div class="fork">
+      <div class="fork-card stay">
+        <p class="fork-tag">変えなかった1年後</p>
+        <ul>
+          <li>同じ写真、同じ会話、同じ出会い方。</li>
+          <li>会えない。会えても次につながらない、をくり返す。</li>
+          <li>「仕事が落ち着いたら」と言いながら、また1年が過ぎている。</li>
+        </ul>
+      </div>
+      <div class="fork-card go">
+        <p class="fork-tag">変えた1年後</p>
+        <ul>
+          <li>自分の詰まりがわかり、直す順番が決まっている。</li>
+          <li>会いたい人に会えて、デートを重ねている。</li>
+          <li>隣に、本気で大切にしたい人がいる。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fork-answer">近づけそうにないなら、<br>変えるのは、努力の量ではなく、<span class="nw">やり方です。</span></p>
+  </div>
+</section>
+
 <!-- 8. 目指すところ -->
 <section>
   <div class="wrap">
@@ -834,10 +907,37 @@
   </div>
 </section>
 
+<!-- 9''. 向いている人・向いていない人（2026-12-20 プルデンシャルの CLOSE の「Can You Qualify?」。向いていない人はS-Classの約束「女性を下げない」に合わせて書いた） -->
+<section class="bg-soft">
+  <div class="wrap">
+    <h2 class="head">S-Classが<br>向いている人。</h2>
+    <div class="fit">
+      <div class="fit-box yes">
+        <h3>向いている人</h3>
+        <ul>
+          <li>本気で、人生のパートナーを見つけたい</li>
+          <li>学長のアドバイスを、まず一度は素直に試せる</li>
+          <li>この3ヶ月、出会いと自分磨きに時間を使える</li>
+        </ul>
+      </div>
+      <div class="fit-box no">
+        <h3>向いていない人</h3>
+        <ul>
+          <li>何もしないで、結果だけがほしい</li>
+          <li>女性を下げてでも、モテたい</li>
+          <li>テクニックだけ知れればいい</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small fit-note">第1期は10名だけです。合うかどうかは、無料相談で一緒に確かめます。</p>
+  </div>
+</section>
+
 <!-- 10. 料金と第1期 -->
 <section id="price" class="bar-top">
   <div class="wrap">
     <h2 class="head-bar">料金と第1期</h2>
+    <p class="price-lead">値段を見る前に、考えてほしいことがあります。<br>この先何十年も、一緒に過ごす人に<br>出会えるかどうか。<br>それは、あなたにとって、<span class="nw">いくらの価値がありますか。</span></p>
     <table class="price-table">
       <thead>
         <tr><th></th><th>集中3ヶ月</th><th>1年<small>おすすめ</small></th></tr>
@@ -882,7 +982,7 @@
     <ol class="flow">
       <li><h3>公式LINEに登録</h3><p>友だち追加して、「相談希望」と送ってください。</p></li>
       <li><h3>アンケートに答える</h3><p>今の状況をかんたんに教えてください。相談の日時もここで決めます。</p></li>
-      <li><h3>無料相談（オンライン60分）</h3><p>男磨き・魅せ方・場数のどこでつまずいているかを、一緒に整理します。無理な勧誘はしません。</p></li>
+      <li><h3>無料相談（オンライン60分）</h3><p>今の状況（この半年で会った人数など）と、どんな人とどんな関係を築きたいかを聞いて、男磨き・魅せ方・場数のどこでつまずいているかを一緒に整理します。答えられる範囲で大丈夫です。無理な勧誘はしません。</p></li>
       <li><h3>お申込み・受講スタート</h3><p>合わないと思ったら、その場でお断りいただいて大丈夫です。</p></li>
     </ol>
 
@@ -909,7 +1009,7 @@
     </details>
     <details>
       <summary>仕事が忙しくても続けられますか？</summary>
-      <div class="a">オンラインで完結し、相談はチャットが中心です。面談の日時は、平日の夜や土日も含めて相談して決められます。</div>
+      <div class="a">オンラインで完結し、相談はチャットが中心です。面談の日時は、平日の夜や土日も含めて相談して決められます。忙しい人ほど、遠回りする時間はありません。だから最初に、どこから直すかを決めます。</div>
     </details>
     <details>
       <summary>地方に住んでいても受けられますか？</summary>
@@ -922,6 +1022,18 @@
     <details>
       <summary>無料相談で、しつこく勧誘されませんか？</summary>
       <div class="a">されません。合わないと思ったら、その場でお断りいただいて大丈夫です。</div>
+    </details>
+    <details>
+      <summary>料金が高いと感じます。</summary>
+      <div class="a">安い金額ではありません。だからこそ、無料相談で合うかどうかを確かめてから決めてください。お申込みから8日以内なら、全額を返金します。1年プランは、月あたり約4.6万円です。</div>
+    </details>
+    <details>
+      <summary>もう少し考えてから決めたいです。</summary>
+      <div class="a">大丈夫です。無料相談は、考えるための材料を持ち帰る場です。その場で決めなくてかまいません。ただ、第1期は定員10名で、無料相談は2027年1月24日までです。</div>
+    </details>
+    <details>
+      <summary>家族や友人に相談してから決めたいです。</summary>
+      <div class="a">大丈夫です。無料相談で聞いた内容や料金を持ち帰って、相談してから決めてください。</div>
     </details>
     <details>
       <summary>途中でやめたくなったら？</summary>
