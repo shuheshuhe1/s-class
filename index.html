@@ -34,9 +34,13 @@
   "mainEntity": [
     {"@type": "Question", "name": "マッチングアプリを使っていなくても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "大丈夫です。メインはマッチングアプリですが、飲み会・合コン、バー、SNS、結婚相談所や婚活パーティーとの併用まで相談できます。"}},
     {"@type": "Question", "name": "恋愛経験がほとんどなくても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "大丈夫です。最初の面談で、男磨き・魅せ方・場数のどこから始めるかを決めます。"}},
+    {"@type": "Question", "name": "恋愛の本や動画で勉強しても、変わりませんでした。", "acceptedAnswer": {"@type": "Answer", "text": "独学でいちばん難しいのは、自分のどこが詰まっているかを、自分で見つけることです。S-Classは最初の面談で3つを測り、いちばん低いところから直します。"}},
+    {"@type": "Question", "name": "女性を口説くテクニックを教えるところですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。テクニックだけでは選ばれません。鍛えるのは、男磨き・魅せ方・場数の3つです。女性を下げる言葉やテクニックは教えません。家族に胸を張れる恋愛だけを教えます。"}},
     {"@type": "Question", "name": "40代でも受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "年齢の制限はありません。今の年齢と状況に合わせて、作戦を立てます。"}},
     {"@type": "Question", "name": "仕事が忙しくても続けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "オンラインで完結し、相談はチャットが中心です。面談の日時は、平日の夜や土日も含めて相談して決められます。"}},
+    {"@type": "Question", "name": "地方に住んでいても受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "面談とチャットはオンラインなので、全国から受けられます。写真撮影の場所と日程は、無料相談で相談して決めます。バーの紹介は都内だけです。"}},
     {"@type": "Question", "name": "周りに知られずに受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "相談の内容や、受講していることを、ご本人の許可なく外に出すことはありません。"}},
+    {"@type": "Question", "name": "無料相談で、しつこく勧誘されませんか？", "acceptedAnswer": {"@type": "Answer", "text": "されません。合わないと思ったら、その場でお断りいただいて大丈夫です。"}},
     {"@type": "Question", "name": "途中でやめたくなったら？", "acceptedAnswer": {"@type": "Answer", "text": "お申込みから8日以内なら、全額を返金します。それ以降に途中でやめる場合は、集中3ヶ月分と、過ぎた月の分を引いて返金します（集中3ヶ月プランは、8日を過ぎると返金はありません）。くわしいルールは、お申込みの前に書面でご説明します。"}}
   ]
 }
@@ -210,6 +214,86 @@
   .do { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
   .do li { font-size: 13.5px; background: var(--bg); border-radius: 4px; padding: 3px 10px; line-height: 1.6; }
   .times { text-align: center; color: var(--gold); font-size: 30px; font-weight: 900; line-height: 1; padding: 12px 0; font-family: var(--serif); }
+
+  /* 2'. なぜ、頑張っても結果が出ないのか（2026-12-20 本人のLINE原稿「3つのどれかに極端に偏っている」をLPに） */
+  .why-lead { font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.9; margin-bottom: 22px; }
+  .types { list-style: none; display: grid; gap: 12px; }
+  .type { border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 14px; background: #fff; }
+  .type-name { font-family: var(--serif); font-weight: 900; font-size: 19px; color: var(--navy); margin-bottom: 4px; }
+  .type-desc { font-size: 15px; line-height: 1.8; }
+  .type-score { display: flex; align-items: flex-end; justify-content: center; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .type-score span { display: flex; flex-direction: column; align-items: center; font-size: 11.5px; color: var(--muted); line-height: 1.3; min-width: 46px; }
+  .type-score span b { font-family: var(--serif); font-size: 24px; font-weight: 900; color: #9aa1ad; line-height: 1.2; }
+  .type-score span.hi b { color: var(--navy); }
+  .type-score i { font-style: normal; color: var(--muted); font-size: 15px; padding-bottom: 5px; }
+  .type-score em { font-style: normal; font-family: var(--serif); font-weight: 900; font-size: 22px; color: var(--ink); padding: 0 0 2px 4px; white-space: nowrap; }
+  .why-answer { margin-top: 26px; text-align: center; font-family: var(--serif); font-weight: 900; font-size: clamp(19px, 5vw, 23px); line-height: 1.6; }
+  .why-answer .gold { color: var(--gold); }
+
+  /* 3'. 方程式の中：偏りの損と、低いところから伸ばす得（2026-12-20） */
+  .score { margin: 6px 0 20px; border: 1px solid rgba(217,181,106,.4); border-radius: 8px; padding: 14px 14px 10px; background: rgba(255,255,255,.03); }
+  .score-title { font-size: 13px; color: rgba(255,255,255,.7); text-align: center; margin-bottom: 4px; letter-spacing: .04em; }
+  .score-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 10px 2px; }
+  .score-row + .score-row { border-top: 1px solid rgba(255,255,255,.12); }
+  .score-label { font-size: 14px; font-weight: 700; color: rgba(255,255,255,.85); line-height: 1.5; }
+  .score-calc { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: 17px; color: rgba(255,255,255,.75); white-space: nowrap; }
+  .score-row b { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: 34px; line-height: 1; min-width: 2.2em; text-align: right; }
+  .score-row.low b { color: rgba(255,255,255,.55); }
+  .score-note { font-size: 11.5px; color: rgba(255,255,255,.5); text-align: right; margin-top: 2px; }
+  .lever { margin: 22px 0 4px; padding: 18px 16px 16px; border-radius: 8px; background: rgba(255,255,255,.06); }
+  .lever-title { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: 18px; line-height: 1.6; margin-bottom: 8px; color: #fff; }
+  .lever ul { list-style: none; margin-bottom: 12px; }
+  .lever li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; padding: 9px 0; border-bottom: 1px dashed rgba(255,255,255,.18); font-size: 14px; color: rgba(255,255,255,.85); }
+  .lever li b { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: 18px; color: rgba(255,255,255,.75); white-space: nowrap; }
+  .lever li.up b { color: #ecd08a; font-size: 20px; }
+  .lever p { font-size: 15px; color: rgba(255,255,255,.88); margin-bottom: 8px; }
+  .lever p:last-child { margin-bottom: 0; }
+  .lever p strong { color: #fff; }
+  .factor .quote { font-family: var(--serif); font-weight: 900; color: var(--navy); font-size: 17px; line-height: 1.7; border-left: 3px solid var(--gold); padding-left: 12px; margin: 14px 0 4px; }
+
+  /* 5'. セルフチェック（2026-12-20：LINE原稿の最後の4択「今の自分に一番足りないのは？」を、LPで試せる形に） */
+  .check-lead { font-size: 15px; color: var(--muted); margin: -12px 0 20px; }
+  .sc-group { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
+  .sc-group legend { font-family: var(--serif); font-weight: 900; font-size: 18px; color: var(--navy); margin-bottom: 8px; padding: 0; }
+  .sc label { display: block; position: relative; cursor: pointer; margin-bottom: 6px; }
+  .sc input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .sc label span { display: block; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px 11px 46px; font-size: 15px; font-weight: 700; line-height: 1.6; position: relative; }
+  .sc label span::before { content: ""; position: absolute; left: 14px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border: 2px solid #b9bfca; border-radius: 4px; background: #fff; box-sizing: border-box; }
+  .sc input:checked + span { border-color: var(--navy); background: #eef1f6; }
+  .sc input:checked + span::before { background: var(--navy); border-color: var(--navy); }
+  .sc input:checked + span::after { content: ""; position: absolute; left: 21px; top: 50%; width: 6px; height: 11px; margin-top: -8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .sc input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .sc-result { background: var(--navy); color: #fff; border-radius: 10px; padding: 18px 18px 16px; text-align: center; margin: 6px 0 0; }
+  .sc-count { font-size: 12.5px; color: rgba(255,255,255,.65); margin-bottom: 8px; letter-spacing: .02em; }
+  .sc-result-label { font-size: 13px; color: rgba(255,255,255,.75); }
+  .sc-result-main { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: 26px; line-height: 1.5; margin: 2px 0 8px; color: #ecd08a; }
+  .sc-result-text { font-size: 14.5px; color: rgba(255,255,255,.9); text-align: left; line-height: 1.8; }
+  .sc-result-text + .sc-result-text { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.15); }
+
+  /* 途中のボタン（2026-12-20：セルフチェック・実績・料金のあとに足した） */
+  .cta-mid { margin-top: 28px; }
+
+  /* 6'. 受講生対談（YouTube）。動画がないあいだは表示しない */
+  .interviews { margin-top: 44px; }
+  .iv-title { font-family: var(--serif); font-size: 22px; font-weight: 900; text-align: center; margin-bottom: 14px; }
+  .iv-list { list-style: none; display: grid; gap: 24px; }
+  .iv-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #0a1224; }
+  .iv-frame button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+  .iv-frame button:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+  .iv-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .iv-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 44px; margin: -22px 0 0 -32px; border-radius: 12px; background: rgba(0,0,0,.72); }
+  .iv-play::after { content: ""; position: absolute; left: 26px; top: 13px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
+  .iv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .iv h4 { font-size: 17px; font-weight: 900; line-height: 1.55; margin-top: 10px; }
+  .iv-meta { font-size: 13px; color: var(--muted); }
+
+  /* 11'. 無料相談で持ち帰れるもの（2026-12-20） */
+  .takeaway { list-style: none; counter-reset: t; display: grid; gap: 10px; margin-bottom: 10px; }
+  .takeaway li { counter-increment: t; background: #fff; border: 2px solid var(--navy); border-radius: 10px; padding: 14px 16px 14px 58px; position: relative; }
+  .takeaway li::before { content: counter(t); position: absolute; left: 16px; top: 50%; margin-top: -15px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 900; font-size: 15px; display: grid; place-items: center; box-sizing: border-box; }
+  .takeaway b { display: block; font-size: 17px; font-weight: 900; color: var(--navy); line-height: 1.5; }
+  .takeaway span { display: block; font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .flow-title { font-family: var(--serif); font-size: 22px; font-weight: 900; margin: 40px 0 14px; }
 
   /* 4. 出会いの場 */
   .places { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -401,7 +485,33 @@
   </div>
 </section>
 
-<!-- 3. S-Classの方程式（本人の理論、2026-12-19） -->
+<!-- 3. なぜ、頑張っても結果が出ないのか（2026-12-20 本人のLINE原稿「自分磨きばかり／テクニックばかり／数だけ、のどれかに偏っている」） -->
+<section class="why">
+  <div class="wrap">
+    <h2 class="head">なぜ、頑張っても<br>結果が出ないのか。</h2>
+    <p class="why-lead">うまくいかない男の多くは、<br>3つのうち、どれかに偏っています。</p>
+    <ol class="types">
+      <li class="type">
+        <p class="type-name">磨くだけの男</p>
+        <p class="type-desc">仕事も筋トレも頑張っている。年収も悪くない。なのに、写真と会話で損をしていて、出会いの数も少ない。</p>
+        <div class="type-score" aria-label="男磨き9 かける 魅せ方2 かける 場数2 は 36"><span class="hi">男磨き<b>9</b></span><i>×</i><span>魅せ方<b>2</b></span><i>×</i><span>場数<b>2</b></span><em>＝ 36</em></div>
+      </li>
+      <li class="type">
+        <p class="type-name">テクニックだけの男</p>
+        <p class="type-desc">恋愛の本や動画で、会話のコツを集めている。でも、外見と中身が追いつかず、会う回数も少ない。</p>
+        <div class="type-score" aria-label="男磨き2 かける 魅せ方9 かける 場数2 は 36"><span>男磨き<b>2</b></span><i>×</i><span class="hi">魅せ方<b>9</b></span><i>×</i><span>場数<b>2</b></span><em>＝ 36</em></div>
+      </li>
+      <li class="type">
+        <p class="type-name">数だけの男</p>
+        <p class="type-desc">アプリで何十人とやりとりしている。でも、写真も会話も変えないまま、同じ失敗をくり返している。</p>
+        <div class="type-score" aria-label="男磨き2 かける 魅せ方2 かける 場数9 は 36"><span>男磨き<b>2</b></span><i>×</i><span>魅せ方<b>2</b></span><i>×</i><span class="hi">場数<b>9</b></span><em>＝ 36</em></div>
+      </li>
+    </ol>
+    <p class="why-answer">足りないのは、努力の量ではありません。<br><span class="nw">努力の<span class="gold">「偏り」</span>です。</span></p>
+  </div>
+</section>
+
+<!-- 4. S-Classの方程式（本人の理論、2026-12-19） -->
 <!-- 「ポケモンのタイプ相性」は売り場のページなので作品名を出さず「ゲームのタイプ相性」に。「ガチャを回す」は女性をガチャにたとえる形になるので、LPでは「打席に立つ」に言いかえた -->
 <section class="dark theory lux-bg">
   <div class="wrap">
@@ -410,13 +520,32 @@
     <div class="formula-big" aria-label="男磨き かける 魅せ方 かける 場数">
       <span>男磨き</span><i>×</i><span>魅せ方</span><i>×</i><span>場数</span>
     </div>
-    <p>足し算ではなく、掛け算。どれかがゼロなら、答えもゼロです。</p>
-    <p>仕事ができても、魅せ方を知らなければ、相手には届かない。魅せ方を知っていても、場数が足りなければ、結果は出ない。<strong>3つそろって、はじめて選ばれます。</strong></p>
+    <p>足し算ではなく、掛け算。どれかがゼロなら、答えもゼロです。<strong>3つそろって、はじめて選ばれます。</strong></p>
+
+    <!-- 数字は本人のLINE原稿の例（9×2×2＝36、6×6×6＝216）。「9を10にしても40、2を5にすれば90」は同じ式で計算したもの -->
+    <div class="score">
+      <p class="score-title">10点満点で、数えてみると</p>
+      <div class="score-row low"><span class="score-label">どれかに偏った男</span><span class="score-calc">9 × 2 × 2</span><b>36</b></div>
+      <div class="score-row"><span class="score-label">3つがそろった男</span><span class="score-calc">6 × 6 × 6</span><b class="gold-text">216</b></div>
+      <p class="score-note">※考え方を示すための例です。</p>
+    </div>
+    <p>年収も見た目も悪くないのにうまくいかない男と、特別イケメンでも高収入でもないのに選ばれる男。その差も、これでだいたい説明できます。</p>
+
+    <div class="lever">
+      <p class="lever-title">伸ばすなら、いちばん低いところから。</p>
+      <ul>
+        <li><span>9の男磨きを、10にしても</span><b>10 × 2 × 2 ＝ 40</b></li>
+        <li class="up"><span>2の魅せ方を、5にすれば</span><b>9 × 5 × 2 ＝ 90</b></li>
+      </ul>
+      <p>美容に100万円かけるより、写真を撮り直すだけで変わる人もいる。100人とデートするより、半年本気で自分を磨いたほうがいい人もいる。</p>
+      <p><strong>努力が足りないのか、努力の方向が違うのか。</strong>まず、そこを見極めることです。</p>
+    </div>
 
     <ol class="factors">
       <li class="factor">
         <div class="factor-top"><span class="num">1</span><h3><small>本質的な魅力を上げる</small>男磨き</h3></div>
-        <p>仕事、筋トレ、美容、ファッション。あなたそのものの魅力です。今ある魅力を棚卸しして、どこから伸ばすかを決めます。</p>
+        <p>あなたそのものの魅力です。顔・肌・髪・体型・服・清潔感。仕事や経済力。知性、人生経験、熱中できるもの。誠実さや包容力。仕事に打ち込むのも、筋トレも、何かに本気で挑戦するのも、全部「男磨き」です。</p>
+        <p>女性を口説くことにしか興味がなく、ほかに熱く語れるものがない男に、魅力は宿りません。学長が「恋愛以外にも本気になれ」と言うのは、このためです。今ある魅力を棚卸しして、どこから伸ばすかを決めます。</p>
         <p class="do-title">S-Classでやること</p>
         <ul class="do">
           <li>服（予算に合わせた買う物リスト）</li>
@@ -429,7 +558,9 @@
       <li class="times" aria-hidden="true">×</li>
       <li class="factor">
         <div class="factor-top"><span class="num">2</span><h3><small>魅力を、相手に合わせて届ける</small>魅せ方</h3></div>
-        <p>魅力があっても、相手に届かなければ、ないのと同じ。魅せ方は、自分を盛ることではありません。今ある魅力を、相手に合う形で届けることです。必要なのは、自己理解・相手理解・チューニング力の3つです。ゲームの「タイプ相性」と同じで、同じ技でも、相手によって効き方が変わります。</p>
+        <p>魅力があっても、相手に届かなければ、ないのと同じ。たとえば、年収1,000万円で仕事もできるのに、写真は数年前の自撮り、会話は一問一答、目を見て話せない。これでは、魅力の半分も伝わりません。逆に、聞かれてもいない年収や実績を自慢するのも、魅せ方が下手な例です。</p>
+        <p class="quote">魅力があることと、<br>魅力的だと思われることは、別物です。</p>
+        <p>魅せ方は、自分を盛ることではありません。今ある魅力を、相手に合う形で届けることです。必要なのは、自己理解・相手理解・チューニング力の3つ。ゲームの「タイプ相性」と同じで、同じ技でも、相手によって効き方が変わります。</p>
         <p class="do-title">S-Classでやること</p>
         <ul class="do">
           <li>自己理解：自分のタイプと強みを知る</li>
@@ -444,7 +575,8 @@
         <span class="key-badge">いちばん大事</span>
         <div class="factor-top"><span class="num">3</span><h3><small>打席に立つ回数を増やす</small>場数</h3></div>
         <p>今の男は、打席に立つ回数が少なすぎます。会う人数が少ないから、少し優しくされただけで脈ありだと舞い上がる。1人に振られた、1回会って次がなかった。それだけで止まってしまう。</p>
-        <p>男磨きも、魅せ方も、最後は場数で決まります。だから、いちばん大事なのは回数です。</p>
+        <p>恋愛には、相性があります。あなたをまったく魅力的だと思わない人もいれば、すごくタイプだと思ってくれる人もいる。だから、自分の魅力が刺さる人、自分も心から好きになれる人に出会うまで、回数が要ります。</p>
+        <p>回数を重ねるほど、慣れて、余裕が生まれ、魅せ方もうまくなる。男磨きも、魅せ方も、最後は場数で決まります。だから、いちばん大事なのは回数です。</p>
         <p class="do-title">S-Classでやること</p>
         <ul class="do">
           <li>マッチングアプリの選び方と動かし方</li>
@@ -458,7 +590,53 @@
   </div>
 </section>
 
-<!-- 4. 出会いの場：メインはアプリ、ほかも対応（2026-12-19 本人「ターゲットも絞らなくていい。色んなのに対応できる」） -->
+<!-- 5. セルフチェック（2026-12-20：LINE原稿の最後の4択「今の自分に一番足りないのは？」を、LPで試せる形に。結果はGA4に self_check で送る） -->
+<section class="bg-soft check-sec" id="check">
+  <div class="wrap">
+    <p class="eyebrow">セルフチェック</p>
+    <h2 class="head">あなたが詰まっているのは、<br>どこですか？</h2>
+    <p class="check-lead">当てはまるものを、タップしてください。</p>
+    <div class="sc" id="selfcheck">
+      <fieldset class="sc-group" data-key="男磨き">
+        <legend>男磨き</legend>
+        <label><input type="checkbox" name="男磨き"><span>服を最後に買ったのが、いつか思い出せない</span></label>
+        <label><input type="checkbox" name="男磨き"><span>アプリの写真が、自撮りか数年前のもの</span></label>
+        <label><input type="checkbox" name="男磨き"><span>髪型を、何年も変えていない</span></label>
+        <label><input type="checkbox" name="男磨き"><span>仕事以外に、熱く語れるものがない</span></label>
+      </fieldset>
+      <fieldset class="sc-group" data-key="魅せ方">
+        <legend>魅せ方</legend>
+        <label><input type="checkbox" name="魅せ方"><span>メッセージが続かず、途中で終わることが多い</span></label>
+        <label><input type="checkbox" name="魅せ方"><span>会話が、一問一答になりがち</span></label>
+        <label><input type="checkbox" name="魅せ方"><span>1回目のデートのあと、2回目につながらない</span></label>
+        <label><input type="checkbox" name="魅せ方"><span>自分のいいところを、うまく話せない</span></label>
+      </fieldset>
+      <fieldset class="sc-group" data-key="場数">
+        <legend>場数</legend>
+        <label><input type="checkbox" name="場数"><span>この3ヶ月で、新しく会った女性は3人以下</span></label>
+        <label><input type="checkbox" name="場数"><span>アプリは入れているが、ほとんど開いていない</span></label>
+        <label><input type="checkbox" name="場数"><span>1人に振られると、しばらく動けなくなる</span></label>
+        <label><input type="checkbox" name="場数"><span>出会いの場所が、ひとつしかない</span></label>
+      </fieldset>
+    </div>
+    <div class="sc-result" aria-live="polite">
+      <p class="sc-count" id="sc-count">男磨き 0／魅せ方 0／場数 0</p>
+      <p class="sc-result-label">いちばん詰まっているのは</p>
+      <p class="sc-result-main" id="sc-main">—</p>
+      <p class="sc-result-text" id="sc-text">チェックすると、ここに出ます。</p>
+      <p class="sc-result-text">無料相談では、学長が3つに点数をつけて、最初に直す場所を一緒に決めます。</p>
+    </div>
+    <div class="cta-mid">
+      <a class="btn btn-lux" href="https://lin.ee/TniNWVB" data-pos="check">
+        <span class="btn-label">無料相談で、学長が3つに点数をつけます</span>
+        <span class="btn-main"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.95 3.55 7.26 8.35 7.89.33.07.77.22.88.5.1.26.07.66.03.92l-.14.85c-.04.26-.2 1 .88.55 1.08-.46 5.84-3.44 7.97-5.89C21.4 14.18 22 12.66 22 11c0-4.42-4.48-8-10-8z"/></svg>LINEで無料相談する</span>
+      </a>
+      <p class="btn-note">無理な勧誘はしません。相談だけでも大丈夫です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 出会いの場：メインはアプリ、ほかも対応（2026-12-19 本人「ターゲットも絞らなくていい。色んなのに対応できる」） -->
 <!-- 2026-12-19 本人決定：バーの紹介は都内だけ。「そのほか（相談所・婚活パーティー・紹介）」は載せる -->
 <section>
   <div class="wrap">
@@ -473,7 +651,7 @@
   </div>
 </section>
 
-<!-- 5. 独学・結婚相談所との比較（最初のLPの比較表を、根拠のない数字を外して作り直し） -->
+<!-- 7. 独学・結婚相談所との比較（最初のLPの比較表を、根拠のない数字を外して作り直し） -->
 <section class="bg-soft">
   <div class="wrap">
     <h2 class="head">独学・結婚相談所と、<br>なにが違うのか。</h2>
@@ -494,7 +672,7 @@
   </div>
 </section>
 
-<!-- 6. 実績：数字＋受講生から届いた報告 -->
+<!-- 8. 実績：数字＋受講生から届いた報告＋受講生対談（動画） -->
 <!-- 掲載の許可：3人とも取れている（2026-12-18 本人「取れてる」） -->
 <section class="bar-top">
   <div class="wrap">
@@ -524,6 +702,19 @@
       </li>
     </ul>
     <p class="small voices-note">※以前の講座「S氏クラス」の受講生から届いたLINEです。画像の中の「S氏」は、えすし学長の以前の名前です。ご本人の許可を得て掲載し、一部をぼかしています。</p>
+
+    <!-- 受講生対談（YouTube）。動画ができたら、ページ下の script の INTERVIEWS に足すだけで、ここに表示される。空のあいだは出さない -->
+    <div class="interviews" id="interviews" hidden>
+      <h3 class="iv-title">受講生対談</h3>
+      <ul class="iv-list" id="iv-list"></ul>
+    </div>
+    <div class="cta-mid">
+      <a class="btn btn-lux" href="https://lin.ee/TniNWVB" data-pos="results">
+        <span class="btn-label">第1期 2027年2月1日スタート・定員10名</span>
+        <span class="btn-main"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.95 3.55 7.26 8.35 7.89.33.07.77.22.88.5.1.26.07.66.03.92l-.14.85c-.04.26-.2 1 .88.55 1.08-.46 5.84-3.44 7.97-5.89C21.4 14.18 22 12.66 22 11c0-4.42-4.48-8-10-8z"/></svg>LINEで無料相談する</span>
+      </a>
+      <p class="btn-note">無理な勧誘はしません。相談だけでも大丈夫です。</p>
+    </div>
   </div>
 </section>
 
@@ -652,7 +843,7 @@
         <tr><th></th><th>集中3ヶ月</th><th>1年<small>おすすめ</small></th></tr>
       </thead>
       <tbody>
-        <tr><th>料金<br>（税込）</th><td><span class="yen">330,000<small>円</small></span></td><td><span class="yen">550,000<small>円</small></span><br><span class="small">月あたり約4.6万円</span></td></tr>
+        <tr><th>料金<br>（税込）</th><td><span class="yen">330,000<small>円</small></span></td><td><span class="yen">550,000<small>円</small></span><br><span class="small">月あたり約4.6万円<br>1日あたり約1,500円</span></td></tr>
         <tr><th>期間</th><td>3ヶ月</td><td>1年</td></tr>
         <tr><th>中身</th><td>STEP 01〜05</td><td>STEP 01〜06</td></tr>
         <tr><th>ゴール</th><td>理想の相手と<br>付き合うまで</td><td>付き合ってから、<br>関係が落ち着くまで</td></tr>
@@ -665,6 +856,13 @@
       <p>・交際などの成果を保証するサービスではありません。お相手の紹介もしていません。</p>
     </div>
     <div class="cohort"><strong>第1期　2027年2月1日スタート</strong><br>定員10名・無料相談は1月24日まで</div>
+    <div class="cta-mid">
+      <a class="btn btn-lux" href="https://lin.ee/TniNWVB" data-pos="price">
+        <span class="btn-label">まずは無料相談で、合うかどうかを確かめる</span>
+        <span class="btn-main"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.95 3.55 7.26 8.35 7.89.33.07.77.22.88.5.1.26.07.66.03.92l-.14.85c-.04.26-.2 1 .88.55 1.08-.46 5.84-3.44 7.97-5.89C21.4 14.18 22 12.66 22 11c0-4.42-4.48-8-10-8z"/></svg>LINEで無料相談する</span>
+      </a>
+      <p class="btn-note">お申込みから8日以内は、全額を返金します。<br>無理な勧誘はしません。</p>
+    </div>
   </div>
 </section>
 
@@ -672,7 +870,15 @@
 <!-- 「周りに知られずに受けられますか？」は最初のLPの守秘義務の約束を書き直したもの。2026-12-19 本人が約束として載せると決定 -->
 <section class="bg-soft">
   <div class="wrap">
-    <h2 class="head">無料相談までの流れ</h2>
+    <h2 class="head">無料相談で、<br>持ち帰れるもの。</h2>
+    <ol class="takeaway">
+      <li><b>今の3つの点数</b><span>男磨き・魅せ方・場数を、学長が見て点数をつけます。</span></li>
+      <li><b>最初に直す場所</b><span>いちばん低いところから。何から手をつけるかが決まります。</span></li>
+      <li><b>S-Classで何をするか</b><span>あなたの場合の進め方を聞いて、受けるかどうかを決められます。</span></li>
+    </ol>
+    <p class="small">受けなくても、この3つは持ち帰れます。無理な勧誘はしません。</p>
+
+    <h3 class="flow-title">無料相談までの流れ</h3>
     <ol class="flow">
       <li><h3>公式LINEに登録</h3><p>友だち追加して、「相談希望」と送ってください。</p></li>
       <li><h3>アンケートに答える</h3><p>今の状況をかんたんに教えてください。相談の日時もここで決めます。</p></li>
@@ -690,6 +896,14 @@
       <div class="a">大丈夫です。最初の面談で、男磨き・魅せ方・場数のどこから始めるかを決めます。</div>
     </details>
     <details>
+      <summary>恋愛の本や動画で勉強しても、変わりませんでした。</summary>
+      <div class="a">独学でいちばん難しいのは、自分のどこが詰まっているかを、自分で見つけることです。S-Classは最初の面談で3つを測り、いちばん低いところから直します。</div>
+    </details>
+    <details>
+      <summary>女性を口説くテクニックを教えるところですか？</summary>
+      <div class="a">いいえ。テクニックだけでは選ばれません。鍛えるのは、男磨き・魅せ方・場数の3つです。女性を下げる言葉やテクニックは教えません。家族に胸を張れる恋愛だけを教えます。</div>
+    </details>
+    <details>
       <summary>40代でも受けられますか？</summary>
       <div class="a">年齢の制限はありません。今の年齢と状況に合わせて、作戦を立てます。</div>
     </details>
@@ -698,8 +912,16 @@
       <div class="a">オンラインで完結し、相談はチャットが中心です。面談の日時は、平日の夜や土日も含めて相談して決められます。</div>
     </details>
     <details>
+      <summary>地方に住んでいても受けられますか？</summary>
+      <div class="a">面談とチャットはオンラインなので、全国から受けられます。写真撮影の場所と日程は、無料相談で相談して決めます。バーの紹介は都内だけです。</div>
+    </details>
+    <details>
       <summary>周りに知られずに受けられますか？</summary>
       <div class="a">相談の内容や、受講していることを、ご本人の許可なく外に出すことはありません。</div>
+    </details>
+    <details>
+      <summary>無料相談で、しつこく勧誘されませんか？</summary>
+      <div class="a">されません。合わないと思ったら、その場でお断りいただいて大丈夫です。</div>
     </details>
     <details>
       <summary>途中でやめたくなったら？</summary>
@@ -787,6 +1009,71 @@
   } else if (sticky) {
     sticky.classList.add('show');
   }
+  // セルフチェック：いちばんチェックが多いところを出す（2026-12-20）
+  (function () {
+    var box = document.getElementById('selfcheck');
+    if (!box) return;
+    var main = document.getElementById('sc-main');
+    var text = document.getElementById('sc-text');
+    var count = document.getElementById('sc-count');
+    var MSG = {
+      '男磨き': '中身はあるのに、外見や写真で入口を落としているのかもしれません。服・髪・写真を整えると、変化が出やすい場所です。',
+      '魅せ方': '魅力はあるのに、会話やメッセージで届いていないのかもしれません。添削とデートの準備で、変化が出やすい場所です。',
+      '場数': 'そもそも、会う回数が足りていないのかもしれません。出会いの場を増やして、打席に立つ回数を増やすところからです。'
+    };
+    var sent = false;
+    box.addEventListener('change', function () {
+      var scores = [];
+      box.querySelectorAll('.sc-group').forEach(function (g) {
+        scores.push({ k: g.dataset.key, n: g.querySelectorAll('input:checked').length });
+      });
+      count.textContent = scores.map(function (x) { return x.k + ' ' + x.n; }).join('／');
+      var max = Math.max.apply(null, scores.map(function (x) { return x.n; }));
+      if (max === 0) { main.textContent = '—'; text.textContent = 'チェックすると、ここに出ます。'; return; }
+      var top = scores.filter(function (x) { return x.n === max; }).map(function (x) { return x.k; });
+      if (top.length === 1) {
+        main.textContent = '「' + top[0] + '」';
+        text.textContent = MSG[top[0]];
+      } else if (top.length === 2) {
+        main.textContent = '「' + top[0] + '」と「' + top[1] + '」';
+        text.textContent = '2つが、同じくらい詰まっています。どちらから手をつけるかで、結果までの早さが変わります。';
+      } else {
+        main.textContent = '3つとも';
+        text.textContent = '3つが、同じくらい詰まっています。全部を一度に直すより、いちばん効くところから順番に直すのが近道です。';
+      }
+      if (!sent && typeof gtag === 'function') { gtag('event', 'self_check', { result: top.join('・') }); sent = true; }
+    });
+  })();
+
+  // 受講生対談（YouTube）。動画ができたら、ここに足すだけで実績の下に出る。空のあいだは出さない
+  var INTERVIEWS = [
+    // { id: 'YouTubeの動画ID', title: '見出し（例：3ヶ月で彼女ができた）', who: '年齢・仕事（例：34歳・会社員）', when: 'いつの話か（例：2027年5月）' },
+  ];
+  (function () {
+    var wrap = document.getElementById('interviews');
+    var list = document.getElementById('iv-list');
+    if (!wrap || !list || !INTERVIEWS.length) return;
+    INTERVIEWS.forEach(function (v) {
+      var li = document.createElement('li'); li.className = 'iv';
+      var frame = document.createElement('div'); frame.className = 'iv-frame';
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', v.title + '（動画を再生）');
+      var img = document.createElement('img'); img.alt = ''; img.loading = 'lazy';
+      img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg';
+      var play = document.createElement('span'); play.className = 'iv-play';
+      b.appendChild(img); b.appendChild(play); frame.appendChild(b);
+      b.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+        frame.innerHTML = ''; frame.appendChild(f);
+        if (typeof gtag === 'function') { gtag('event', 'interview_play', { video: v.id }); }
+      });
+      var h = document.createElement('h4'); h.textContent = v.title;
+      var m = document.createElement('p'); m.className = 'iv-meta'; m.textContent = [v.who, v.when].filter(Boolean).join('／');
+      li.appendChild(frame); li.appendChild(h); li.appendChild(m); list.appendChild(li);
+    });
+    wrap.hidden = false;
+  })();
 </script>
 </body>
 </html>
