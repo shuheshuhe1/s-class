@@ -358,8 +358,7 @@
 
   /* 6. 実績 */
   .voices { list-style: none; display: grid; gap: 36px; margin-top: 40px; }
-  .voice h3 { font-size: 18px; font-weight: 900; line-height: 1.55; margin-bottom: 2px; }
-  .voice .when { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .voice h3 { font-size: 18px; font-weight: 900; line-height: 1.55; margin-bottom: 12px; }
   .voice img { width: 100%; max-width: 420px; margin: 0 auto; border-radius: 10px; border: 1px solid var(--line); }
   .voices-note { margin-top: 26px; }
 
@@ -727,22 +726,19 @@
     <p class="results-note">2026年12月時点</p>
     <ul class="voices">
       <li class="voice">
-        <h3>年末の相談から、付き合って、結婚へ</h3>
-        <p class="when">2026年9月の報告</p>
-        <img src="image/voice-marriage-2026.webp" alt="受講生からのLINE。年末のアドバイスのあと付き合い、結婚することになった、面談で決めた目標を達成できたという報告" width="880" height="930" loading="lazy">
+        <h3>相談から、付き合って、結婚へ</h3>
+        <img src="image/voice-marriage.webp" alt="受講生からのLINE。アドバイスのあと付き合い、結婚することになった、面談で決めた目標を達成できたという報告" width="880" height="930" loading="lazy">
       </li>
       <li class="voice">
         <h3>彼女との別れ話を相談。<br>その日のうちに、想いを伝えられた</h3>
-        <p class="when">2025年4月の報告</p>
-        <img src="image/voice-relationship-2025.webp" alt="受講生からのLINE。彼女との別れ話を電話で相談したあと、自分の想いを伝えてうまくいったという報告" width="880" height="753" loading="lazy">
+        <img src="image/voice-relationship.webp" alt="受講生からのLINE。彼女との別れ話を電話で相談したあと、自分の想いを伝えてうまくいったという報告" width="880" height="753" loading="lazy">
       </li>
       <li class="voice">
         <h3>教えていた男から、<br>息子が生まれた報告</h3>
-        <p class="when">受講生からの報告</p>
         <img src="image/voice-son-born.webp" alt="受講生からのLINE。息子が生まれたという報告と、親子でこぶしを合わせた写真" width="880" height="1071" loading="lazy">
       </li>
     </ul>
-    <p class="small voices-note">※以前の講座「S氏クラス」の受講生から届いたLINEです。画像の中の「S氏」は、えすし学長の以前の名前です。ご本人の許可を得て掲載し、一部をぼかしています。</p>
+    <p class="small voices-note">※以前の講座「S氏クラス」の受講生から届いたLINEです。画像の中の「S氏」は、えすし学長の以前の名前です。一部をぼかしています。</p>
 
     <!-- 受講生対談（YouTube）。動画ができたら、ページ下の script の INTERVIEWS に足すだけで、ここに表示される。空のあいだは出さない -->
     <div class="interviews" id="interviews" hidden>
@@ -1159,7 +1155,7 @@
 
   // 受講生対談（YouTube）。動画ができたら、ここに足すだけで実績の下に出る。空のあいだは出さない
   var INTERVIEWS = [
-    // { id: 'YouTubeの動画ID', title: '見出し（例：3ヶ月で彼女ができた）', who: '年齢・仕事（例：34歳・会社員）', when: 'いつの話か（例：2027年5月）' },
+    // { id: 'YouTubeの動画ID', title: '見出し（例：3ヶ月で彼女ができた）', who: '年齢・仕事（例：30代・会社員）' },  // 時期は載せない（受講生の身バレ防止）
   ];
   (function () {
     var wrap = document.getElementById('interviews');
@@ -1181,7 +1177,7 @@
         if (typeof gtag === 'function') { gtag('event', 'interview_play', { video: v.id }); }
       });
       var h = document.createElement('h4'); h.textContent = v.title;
-      var m = document.createElement('p'); m.className = 'iv-meta'; m.textContent = [v.who, v.when].filter(Boolean).join('／');
+      var m = document.createElement('p'); m.className = 'iv-meta'; m.textContent = v.who || '';
       li.appendChild(frame); li.appendChild(h); li.appendChild(m); list.appendChild(li);
     });
     wrap.hidden = false;
