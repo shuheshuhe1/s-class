@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet">
-<!-- ロゴの「S-Class」の文字（2026-12-20 本人がロゴ案Bに決定）。使う文字だけ読み込む -->
+
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&text=S-Clas&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
@@ -116,8 +116,7 @@
   .coach-chip p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.85); }
   .coach-chip b { display: block; font-size: 15px; color: #fff; }
 
-
-  /* 1'. 最初の画面（高級感版 2026-12-19）：深い紺に金。写真は使わず、ロゴと文字で見せる */
+  /* 1'. 最初の画面 */
   .fv-lux, .lux-bg { position: relative; overflow: hidden; color: #fff;
     background:
       radial-gradient(110% 55% at 50% 0%, rgba(217,181,106,.20), rgba(217,181,106,0) 62%),
@@ -130,7 +129,7 @@
   .fv-lux::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #6e5122, #e9cf8a 28%, #b08840 52%, #f5e2a8 74%, #6e5122); }
   .fv-lux .wrap, .lux-bg > .wrap { position: relative; z-index: 1; }
   .gold-text { background: linear-gradient(180deg, #fff3c9 0%, #ecd08a 34%, #c0913f 52%, #f1d590 70%, #a97c31 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  /* 最初の画面の写真（2026-12-20）：結婚式の写真から紺へつなぐ */
+  
   .fv-lux.has-photo { padding-top: 0;
     background:
       radial-gradient(70% 40% at 0% 78%, rgba(120,140,190,.10), rgba(120,140,190,0) 70%),
@@ -152,7 +151,7 @@
   .fv-tag { display: flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: clamp(17px, 4.8vw, 21px); letter-spacing: .12em; margin-bottom: 2px; }
   .fv-tag::before, .fv-tag::after { content: ""; flex: 0 0 34px; height: 1px; background: linear-gradient(90deg, rgba(217,181,106,0), #d9b56a); }
   .fv-tag::after { transform: scaleX(-1); }
-  .fv-lux .fv-sub { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 700; font-size: 15px; color: rgba(255,255,255,.88); letter-spacing: .06em; margin-bottom: 22px; }
+  .fv-lux .fv-sub { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 700; font-size: 18px; color: #fff; letter-spacing: .04em; margin-top: 4px; margin-bottom: 24px; }
   .fv-lux .formula-label { color: rgba(255,255,255,.7); font-size: 12.5px; margin-bottom: 8px; }
   .fv-lux .formula { margin-bottom: 20px; }
   .fv-lux .formula span { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; border: 1px solid transparent; border-radius: 4px; padding: 12px 4px; color: #fff;
@@ -175,7 +174,7 @@
   .fv-lead { font-size: 15px; color: rgba(255,255,255,.9); text-align: center; margin-bottom: 4px; }
   .fv-lux .coach-chip { border-color: rgba(217,181,106,.45); background: rgba(255,255,255,.03); margin-bottom: 0; }
 
-  /* 1''. 暗い部分も最初の画面にそろえる（2026-12-20 本人「この方向でいく」） */
+  /* 1''. 暗い部分も最初の画面にそろえる */
   .lux-bg::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, rgba(217,181,106,0), #d9b56a 25%, #f5e2a8 50%, #d9b56a 75%, rgba(217,181,106,0)); }
   .lux-bg .head { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; letter-spacing: .04em; }
   .lux-bg .formula-big span { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; color: #fff; border: 1px solid transparent; border-radius: 4px;
@@ -234,7 +233,7 @@
   .do li { font-size: 13.5px; background: var(--bg); border-radius: 4px; padding: 3px 10px; line-height: 1.6; }
   .times { text-align: center; color: var(--gold); font-size: 30px; font-weight: 900; line-height: 1; padding: 12px 0; font-family: var(--serif); }
 
-  /* 2'. なぜ、頑張っても結果が出ないのか（2026-12-20 本人のLINE原稿「3つのどれかに極端に偏っている」をLPに） */
+  /* 2'. なぜ、頑張っても結果が出ないのか */
   .why-lead { font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.9; margin-bottom: 22px; }
   .types { list-style: none; display: grid; gap: 12px; }
   .type { border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 14px; background: #fff; }
@@ -249,7 +248,7 @@
   .why-answer { margin-top: 26px; text-align: center; font-family: var(--serif); font-weight: 900; font-size: clamp(19px, 5vw, 23px); line-height: 1.6; }
   .why-answer .gold { color: var(--gold); }
 
-  /* 3'. 方程式の中：偏りの損と、低いところから伸ばす得（2026-12-20） */
+  /* 3'. 方程式の中 */
   .score { margin: 6px 0 20px; border: 1px solid rgba(217,181,106,.4); border-radius: 8px; padding: 14px 14px 10px; background: rgba(255,255,255,.03); }
   .score-title { font-size: 13px; color: rgba(255,255,255,.7); text-align: center; margin-bottom: 4px; letter-spacing: .04em; }
   .score-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 10px 2px; }
@@ -270,7 +269,7 @@
   .lever p strong { color: #fff; }
   .factor .quote { font-family: var(--serif); font-weight: 900; color: var(--navy); font-size: 17px; line-height: 1.7; border-left: 3px solid var(--gold); padding-left: 12px; margin: 14px 0 4px; }
 
-  /* 5'. セルフチェック（2026-12-20：LINE原稿の最後の4択「今の自分に一番足りないのは？」を、LPで試せる形に） */
+  /* 5'. セルフチェック */
   .check-lead { font-size: 15px; color: var(--muted); margin: -12px 0 20px; }
   .sc-group { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
   .sc-group legend { font-family: var(--serif); font-weight: 900; font-size: 18px; color: var(--navy); margin-bottom: 8px; padding: 0; }
@@ -289,7 +288,6 @@
   .sc-result-text { font-size: 14.5px; color: rgba(255,255,255,.9); text-align: left; line-height: 1.8; }
   .sc-result-text + .sc-result-text { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.15); }
 
-  /* 途中のボタン（2026-12-20：セルフチェック・実績・料金のあとに足した） */
   .cta-mid { margin-top: 28px; }
 
   /* 6'. 受講生対談（YouTube）。動画がないあいだは表示しない */
@@ -306,7 +304,7 @@
   .iv h4 { font-size: 17px; font-weight: 900; line-height: 1.55; margin-top: 10px; }
   .iv-meta { font-size: 13px; color: var(--muted); }
 
-  /* 11'. 無料相談で持ち帰れるもの（2026-12-20） */
+  /* 11'. 無料相談で持ち帰れるもの */
   .takeaway { list-style: none; counter-reset: t; display: grid; gap: 10px; margin-bottom: 10px; }
   .takeaway li { counter-increment: t; background: #fff; border: 2px solid var(--navy); border-radius: 10px; padding: 14px 16px 14px 58px; position: relative; }
   .takeaway li::before { content: counter(t); position: absolute; left: 16px; top: 50%; margin-top: -15px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 900; font-size: 15px; display: grid; place-items: center; box-sizing: border-box; }
@@ -314,11 +312,19 @@
   .takeaway span { display: block; font-size: 14px; color: var(--muted); line-height: 1.7; }
   .flow-title { font-family: var(--serif); font-size: 22px; font-weight: 900; margin: 40px 0 14px; }
 
-  /* 8'. このまま1年、同じやり方を続けたら？（2026-12-20 プルデンシャルの考え方：放っておいた未来と、解決した未来を想像してもらう） */
-  .future .head { margin-bottom: 22px; }
+  /* 8'. 半年後の情景 */
+  .future .head, .season .head { margin-bottom: 22px; }
   .ask { list-style: none; counter-reset: q; margin-bottom: 28px; }
   .ask li { counter-increment: q; position: relative; padding: 12px 0 12px 44px; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 16px; font-weight: 700; line-height: 1.7; color: #fff; }
   .ask li::before { content: counter(q); position: absolute; left: 0; top: 13px; width: 28px; height: 28px; border: 1px solid #d9b56a; border-radius: 50%; color: #d9b56a; font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: 14px; display: grid; place-items: center; box-sizing: border-box; }
+  .scene-lead { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 700; font-size: 17px; line-height: 2; color: #fff; margin-bottom: 18px; }
+  .scene-when { font-size: 15px; line-height: 1.8; color: #ecd08a; margin-bottom: 14px; }
+  .scenes { list-style: none; margin-bottom: 30px; border-top: 1px solid rgba(217,181,106,.35); }
+  .scenes li { padding: 18px 0 16px; border-bottom: 1px solid rgba(217,181,106,.35); }
+  .scenes h3 { font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: 20px; line-height: 1.5; color: #fff; margin-bottom: 6px; }
+  .scenes p { font-size: 16px; line-height: 1.9; color: rgba(255,255,255,.88); }
+  .scene-note { margin-top: 18px; text-align: center; }
+  @media (min-width: 640px) { .season br.sp { display: none; } }
   .fork { display: grid; gap: 12px; }
   @media (min-width: 640px) { .fork { grid-template-columns: 1fr 1fr; } }
   .fork-card { border-radius: 8px; padding: 16px 16px 14px; }
@@ -334,7 +340,7 @@
   .fork-card.go li { color: #fff; }
   .fork-answer { margin-top: 26px; text-align: center; font-family: 'Shippori Mincho B1', var(--serif); font-weight: 800; font-size: clamp(18px, 4.8vw, 22px); line-height: 1.7; color: #fff; }
 
-  /* 9'. 向いている人・向いていない人（2026-12-20 プルデンシャルの CLOSE の「Can You Qualify?」：条件を先に示す） */
+  /* 9'. 向いている人・向いていない人 */
   .fit { display: grid; gap: 12px; }
   .fit-box { background: #fff; border-radius: 10px; padding: 16px 16px 12px; border: 1px solid var(--line); }
   .fit-box.yes { border: 2px solid var(--navy); }
@@ -349,7 +355,7 @@
   .fit-box.no li::after { transform: rotate(-45deg); }
   .fit-note { margin-top: 14px; }
 
-  /* 10'. 料金の前のひとこと（2026-12-20：値段の前に、本人にとっての価値を考えてもらう） */
+  /* 10'. 料金の前のひとこと */
   .price-lead { font-family: var(--serif); font-weight: 700; font-size: 16.5px; line-height: 2; text-align: center; margin-bottom: 26px; color: var(--navy); }
 
   /* 4. 出会いの場 */
@@ -482,9 +488,8 @@
 </header>
 </div>
 
-<!-- 1. 最初の画面：「変わりたいを、変わったに。」（2026-04の最初のLPのキャッチ。2026-12-19 本人「当初のでいい気がする」）＋人生のパートナー＋方程式＋実績＋LINE -->
-<!-- 3つの名前「男磨き・魅せ方・場数」は、本人の理論（本質的な魅力×魅力伝達スキル×試行回数）に付けた呼び名。2026-12-19 本人が「魅せ方」に決定 -->
-<!-- 2026-12-20 本人「旧FV結構よかった」「この画像だけはなんか使った方がいい」→ 最初のLPの結婚式の写真を上に置き、紺につなぐ（見本B、本人「Bでいく」）。写真のふたりはモデルなので「写真はイメージです」を入れる -->
+<!-- 1. 最初の画面 -->
+
 <section class="fv fv-lux has-photo" id="top">
   <div class="fv-photo" role="img" aria-label="チャペルで向き合う新郎新婦（イメージ）">
     <p class="fv-photo-note">※写真はイメージです</p>
@@ -495,14 +500,14 @@
   </div>
   <div class="wrap">
     <p class="fv-tag"><span class="gold-text">男の婚活・恋愛コンサル</span></p>
-    <p class="fv-sub">一生をともにする人に、出会うために。</p>
+    
+    <p class="fv-sub">次の夏は、<span class="nw">好きな人と花火大会へ。</span></p>
 
     <p class="formula-label">S-Classで鍛えるのは、この3つ</p>
     <div class="formula" aria-label="男磨き かける 魅せ方 かける 場数">
       <span>男磨き</span><i>×</i><span>魅せ方</span><i>×</i><span>場数</span>
     </div>
 
-    <!-- 数字：本人の申告（2026-12-18「彼女ができた76名・結婚21名・親になった11名、かな多分」）を、確実な下限に切り下げて「以上」で表示。根拠（報告の一覧）がそろえば正確な数に直す -->
     <p class="results-title">これまでに教えた男性から届いた報告</p>
     <ul class="results">
       <li><span>彼女ができた</span><b class="gold-text">70</b><small>名以上</small></li>
@@ -527,7 +532,23 @@
   </div>
 </section>
 
-<!-- 2. こんな悩み（最初のLPの書き出しを生かす） -->
+<!-- 1-2. 半年後の情景（季節で差し替える） -->
+<section class="dark lux-bg season">
+  <div class="wrap">
+    <p class="eyebrow">少しだけ、想像してみてください</p>
+    <h2 class="head">次の夏、<br>隣に誰がいますか？</h2>
+    <p class="scene-lead">学生のころ、夏祭りで<br>好きな子の浴衣姿を見つけて、<br class="sp">どきっとした。<br>あの夏の続きを、<span class="nw">今度は二人で。</span></p>
+    <p class="scene-when">2月1日に始めると、半年後は7月の終わり。<br>ちょうど、花火大会の季節です。</p>
+    <ol class="scenes">
+      <li><h3>海までドライブ</h3><p>助手席に、好きな人がいる。窓を開けて、海まで走る。まだ帰りたくなくて、帰り道にもう1か所だけ寄る。</p></li>
+      <li><h3>夏祭り</h3><p>駅の改札で待ち合わせ。浴衣の彼女が、少し照れながら手を振る。人混みではぐれないように、手をつなぐ。</p></li>
+      <li><h3>花火大会</h3><p>二人とも浴衣で、並んで座る。最後の一発が終わっても、しばらく立ち上がれない。「来年も来ようね」と、彼女が言う。</p></li>
+    </ol>
+    <p class="small scene-note">※情景はイメージです。交際などの結果を約束するものではありません。</p>
+  </div>
+</section>
+
+<!-- 2. こんな悩み -->
 <section class="bg-soft">
   <div class="wrap">
     <h2 class="head">こんな悩み、<br>ありませんか？</h2>
@@ -546,7 +567,7 @@
   </div>
 </section>
 
-<!-- 3. なぜ、頑張っても結果が出ないのか（2026-12-20 本人のLINE原稿「自分磨きばかり／テクニックばかり／数だけ、のどれかに偏っている」） -->
+<!-- 3. なぜ、頑張っても結果が出ないのか -->
 <section class="why">
   <div class="wrap">
     <h2 class="head">なぜ、頑張っても<br>結果が出ないのか。</h2>
@@ -572,8 +593,8 @@
   </div>
 </section>
 
-<!-- 4. S-Classの方程式（本人の理論、2026-12-19） -->
-<!-- 「ポケモンのタイプ相性」は売り場のページなので作品名を出さず「ゲームのタイプ相性」に。「ガチャを回す」は女性をガチャにたとえる形になるので、LPでは「打席に立つ」に言いかえた -->
+<!-- 4. S-Classの方程式 -->
+
 <section class="dark theory lux-bg">
   <div class="wrap">
     <p class="eyebrow">S-Classの方程式</p>
@@ -583,7 +604,6 @@
     </div>
     <p>足し算ではなく、掛け算。どれかがゼロなら、答えもゼロです。<strong>3つそろって、はじめて選ばれます。</strong></p>
 
-    <!-- 数字は本人のLINE原稿の例（9×2×2＝36、6×6×6＝216）。「9を10にしても40、2を5にすれば90」は同じ式で計算したもの -->
     <div class="score">
       <p class="score-title">10点満点で、数えてみると</p>
       <div class="score-row low"><span class="score-label">どれかに偏った男</span><span class="score-calc">9 × 2 × 2</span><b>36</b></div>
@@ -651,7 +671,7 @@
   </div>
 </section>
 
-<!-- 5. セルフチェック（2026-12-20：LINE原稿の最後の4択「今の自分に一番足りないのは？」を、LPで試せる形に。結果はGA4に self_check で送る） -->
+<!-- 5. セルフチェック -->
 <section class="bg-soft check-sec" id="check">
   <div class="wrap">
     <p class="eyebrow">セルフチェック</p>
@@ -697,8 +717,8 @@
   </div>
 </section>
 
-<!-- 6. 出会いの場：メインはアプリ、ほかも対応（2026-12-19 本人「ターゲットも絞らなくていい。色んなのに対応できる」） -->
-<!-- 2026-12-19 本人決定：バーの紹介は都内だけ。「そのほか（相談所・婚活パーティー・紹介）」は載せる -->
+<!-- 6. 出会いの場 -->
+
 <section>
   <div class="wrap">
     <h2 class="head">出会いの場は、<br>ひとつに絞らない。</h2>
@@ -712,7 +732,7 @@
   </div>
 </section>
 
-<!-- 7. 独学・結婚相談所との比較（最初のLPの比較表を、根拠のない数字を外して作り直し） -->
+<!-- 7. 独学・結婚相談所との比較 -->
 <section class="bg-soft">
   <div class="wrap">
     <h2 class="head">独学・結婚相談所と、<br>なにが違うのか。</h2>
@@ -734,7 +754,7 @@
 </section>
 
 <!-- 8. 実績：数字＋受講生から届いた報告＋受講生対談（動画） -->
-<!-- 掲載の許可：3人とも取れている（2026-12-18 本人「取れてる」） -->
+
 <section class="bar-top">
   <div class="wrap">
     <h2 class="head-bar">これまでの実績</h2>
@@ -796,31 +816,31 @@
   </div>
 </section>
 
-<!-- 8'. このまま1年、同じやり方を続けたら？（2026-12-20 本人が貼ったプルデンシャルの営業研修のまとめ：現状と理想の差をはっきりさせ、放っておいた未来と解決した未来を想像してもらう。質問は面談の「現状把握・理想・ニード喚起」をLPで自分に問う形にしたもの） -->
+<!-- 8'. このまま、次の夏が来たら（季節で差し替える） -->
 <section class="dark lux-bg future">
   <div class="wrap">
     <p class="eyebrow">少しだけ、考えてみてください</p>
-    <h2 class="head">このまま1年、<br>同じやり方を<br>続けたら？</h2>
+    <h2 class="head">このまま、<br>次の夏が来たら？</h2>
     <ol class="ask">
       <li>この半年で、何人の女性と出会い、何人と2回目のデートに行けましたか？</li>
       <li>どんな人と、どんな関係を築きたいですか？</li>
-      <li>今のやり方をあと1年続けたら、その理想に、どれくらい近づけそうですか？</li>
+      <li>今のやり方を夏まで続けたら、その理想に、どれくらい近づけそうですか？</li>
     </ol>
     <div class="fork">
       <div class="fork-card stay">
-        <p class="fork-tag">変えなかった1年後</p>
+        <p class="fork-tag">変えなかった夏</p>
         <ul>
-          <li>同じ写真、同じ会話、同じ出会い方。</li>
-          <li>会えない。会えても次につながらない、をくり返す。</li>
-          <li>「仕事が落ち着いたら」と言いながら、また1年が過ぎている。</li>
+          <li>同じ写真、同じ会話、同じ出会い方のまま。</li>
+          <li>花火は、誰かのSNSで見ている。</li>
+          <li>「仕事が落ち着いたら」と言いながら、また夏が終わる。</li>
         </ul>
       </div>
       <div class="fork-card go">
-        <p class="fork-tag">変えた1年後</p>
+        <p class="fork-tag">変えた夏</p>
         <ul>
           <li>自分の詰まりがわかり、直す順番が決まっている。</li>
           <li>会いたい人に会えて、デートを重ねている。</li>
-          <li>隣に、本気で大切にしたい人がいる。</li>
+          <li>花火に誘いたい人が、ひとりに決まっている。</li>
         </ul>
       </div>
     </div>
@@ -828,7 +848,7 @@
   </div>
 </section>
 
-<!-- 8. 目指すところ（2026-12-22 本人「この形で進める」：コースを6ヶ月 550,000円の1本に。集中3ヶ月・1年プランはやめた） -->
+<!-- 8. 目指すところ -->
 <section>
   <div class="wrap">
     <h2 class="head">S-Classで、<br>目指すところ。</h2>
@@ -842,29 +862,29 @@
       </li>
       <li class="arrow" aria-hidden="true">▼▼▼</li>
       <li class="card m3">
-        <span class="tag">3ヶ月後</span>
+        <span class="tag">3ヶ月後（4月の終わり）</span>
         <ul>
           <li>服・髪・写真が整い、会いたい人に会える。</li>
-          <li>場数が増え、デートを重ねられる。</li>
+          <li>場数が増え、ゴールデンウィークにデートの予定が入る。</li>
         </ul>
       </li>
       <li class="arrow" aria-hidden="true">▼▼▼</li>
       <li class="card y1">
-        <span class="tag">6ヶ月後</span>
+        <span class="tag">6ヶ月後（7月の終わり）</span>
         <ul>
           <li>本命の相手と、関係を深める。</li>
-          <li>自分から気持ちを伝える。</li>
+          <li>自分から気持ちを伝えて、夏を一緒に過ごす。</li>
         </ul>
         <p class="goal">ゴール：理想の相手と付き合う</p>
       </li>
     </ol>
     <p class="small" style="margin-top:14px;">※目指すゴールです。交際や結婚などの結果を約束するものではありません。</p>
-    <!-- 受講生のビフォーアフター（S-Photoの撮影前後など）は、写っている人の許可が取れてから足す（空の枠は出さない） -->
+    
   </div>
 </section>
 
 <!-- 9. プログラム -->
-<!-- 2026-12-21 本人「写真撮影は期間中は月一回とか書かなくていい。面談で詳細を伝えればいい。やりながらプログラムを組んでいく」「ほかも外す」→ 面談・チャット・講義・撮影の回数や頻度は載せない（「添削は回数の上限なし」は上限がないことなので残す） -->
+
 <section class="bar-top program">
   <div class="wrap">
     <h2 class="head-bar">プログラム</h2>
@@ -917,7 +937,7 @@
   </div>
 </section>
 
-<!-- 9''. 向いている人・向いていない人（2026-12-20 プルデンシャルの CLOSE の「Can You Qualify?」。向いていない人はS-Classの約束「女性を下げない」に合わせて書いた） -->
+<!-- 9''. 向いている人・向いていない人 -->
 <section class="bg-soft">
   <div class="wrap">
     <h2 class="head">S-Classが<br>向いている人。</h2>
@@ -976,7 +996,7 @@
 </section>
 
 <!-- 11. 相談の流れ・よくある質問 -->
-<!-- 「周りに知られずに受けられますか？」は最初のLPの守秘義務の約束を書き直したもの。2026-12-19 本人が約束として載せると決定 -->
+
 <section class="bg-soft">
   <div class="wrap">
     <h2 class="head">無料相談で、<br>持ち帰れるもの。</h2>
@@ -1051,8 +1071,8 @@
   </div>
 </section>
 
-<!-- 12. なぜ、S-Classを作ったのか（最初のLPの代表メッセージを短く。「学歴もない」「声をかけた」は外した） -->
-<!-- 家族の写真は本人提供（2026-12-18）。妻と娘の顔は本人が隠し済み -->
+<!-- 12. なぜ、S-Classを作ったのか -->
+
 <section class="message">
   <div class="wrap">
     <p class="eyebrow">学長からのメッセージ</p>
@@ -1075,11 +1095,10 @@
   </div>
 </section>
 
-<!-- 最後（最初のLPの「1年後の自分に」を生かす） -->
 <section class="final dark lux-bg" id="line">
   <div class="wrap">
-    <h2 class="head">1年後の自分に、<br><span class="nw gold-text">「あの時動いてよかった」</span><br>と言わせよう。</h2>
-    <p class="later">恋愛に「ちょうどいいタイミング」は、やってきません。<br>「仕事が落ち着いたら」「もう少し痩せたら」——<br>そうやって、また1年が過ぎていきます。</p>
+    <h2 class="head">半年後の自分に、<br><span class="nw gold-text">「あの時動いてよかった」</span><br>と言わせよう。</h2>
+    <p class="later">恋愛に「ちょうどいいタイミング」は、やってきません。<br>「仕事が落ち着いたら」「もう少し痩せたら」——<br>そうやって、また夏が終わっていきます。</p>
     <p>第1期の無料相談は、2027年1月24日まで。<br>定員10名に達したら、そこで締め切ります。</p>
     <a class="btn btn-lux" href="https://lin.ee/TniNWVB" data-pos="final">
       <span class="btn-label">第1期 2027年2月1日スタート・定員10名</span>
@@ -1168,7 +1187,7 @@
 
   // 受講生対談（YouTube）。動画ができたら、ここに足すだけで実績の下に出る。空のあいだは出さない
   var INTERVIEWS = [
-    // { id: 'YouTubeの動画ID', title: '見出し（例：3ヶ月で彼女ができた）', who: '年齢・仕事（例：30代・会社員）' },  // 時期は載せない（受講生の身バレ防止）
+    // { id: 'YouTubeの動画ID', title: '見出し（例：3ヶ月で彼女ができた）', who: '年齢・仕事（例：30代・会社員）' },  // 時期は載せない
   ];
   (function () {
     var wrap = document.getElementById('interviews');
