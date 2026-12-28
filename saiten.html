@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>恋愛の採点表｜S-Class</title>
+<style>
+:root{--navy:#0f1f3d;--ink:#1a1d24;--muted:#5d6472;--line:#d8dce3}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.8;font-size:16px;-webkit-text-size-adjust:100%}
+main{max-width:600px;margin:0 auto;padding:36px 20px 140px}
+.brand{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;color:var(--navy);letter-spacing:.1em;font-size:15px;margin:0 0 36px}
+h1,h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;color:var(--navy);line-height:1.5;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:28px;margin:0 0 14px}
+h2{font-size:21px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:baseline}
+h2 span{font-size:15px;color:var(--muted)}
+section{margin-top:48px}
+label{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border:1.5px solid var(--navy);border-radius:3px;background:#fff;cursor:pointer}
+input[type=checkbox]:checked{background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/100% no-repeat}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #7f97c9;outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.bar div{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.bar b{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:19px;color:var(--navy);white-space:nowrap}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:4px;background:var(--navy);color:#fff;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+#result{display:none}
+.eq{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;color:var(--navy);font-size:34px;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.sub{color:var(--muted);font-size:14px;margin:0 0 26px}
+h3{font-size:17px;color:var(--navy);margin:30px 0 6px}h3.sp{font-size:15px;margin:22px 0 0}h3.sp+label{padding-top:9px}#result:focus{outline:none}
+ol{padding-left:1.4em;margin:0}li{margin:0 0 6px}
+.hw{white-space:pre-wrap;border-top:1px solid var(--navy);border-bottom:1px solid var(--navy);padding:16px 0;margin:10px 0 18px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.acts .btn,.acts button{flex:1 1 200px}
+.line{background:#06a94c}.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.note{font-size:13px;color:var(--muted);margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<p class="brand">S-Class</p>
+<div id="form">
+<h1>恋愛の弱点が、5分で分かる採点表</h1>
+<p>当てはまるものを押すだけ。全部で30問、1つ10点満点。正直につけるほど、最初に直す場所がはっきりする。</p>
+<p>男磨きと魅せ方は、前半が「先に消す」不信感、後半が「あとで足す」魅力。</p>
+<div id="qs"></div>
+</div>
+<div id="result" tabindex="-1">
+<h1>最初に直すのは、<br><span id="low"></span></h1>
+<p class="eq" id="eq"></p>
+<p class="sub" id="eqs"></p>
+<p id="why"></p>
+<h3>今週やること</h3>
+<ol id="todo"></ol>
+<h3>宿題1</h3>
+<p>このままLINEで送る。<span style="white-space:nowrap">一言は書き足していい。</span></p>
+<div class="hw" id="hw"></div>
+<div class="acts"><a class="btn line" id="ln" href="#">LINEで送る</a><button class="ghost" id="cp" type="button">文をコピーする</button></div>
+<p class="note">答えはこの画面の中だけで計算していて、どこにも送られません。LINEで送ったときだけ届きます。</p>
+<p><button class="ghost" id="back" type="button">つけ直す</button></p>
+</div>
+</main>
+<div class="bar" id="bar"><div><b id="now"></b><button id="go" type="button">結果を見る</button></div></div>
+<script>
+const Q={
+'男磨き':['2ヶ月以内に美容室へ行った','眉・ひげ・鼻毛を、週に1回は整えている','洗顔と保湿を続けている','人と会う前に、爪と口と汗のにおいを確かめている','毛玉・黄ばみ・かかとの減った靴は、もう身につけていない','この1年で、上も下もサイズの合った服を買った','週に2回は体を動かしている','自分に似合う服の系統を、人に説明できる','1年以内に人に撮ってもらった、顔が分かる明るい写真がある','仕事以外に、10分話せるものがある'],
+'魅せ方':['話しているときの自分の表情を、写真か動画で見たことがある','店の人に、聞き返されずに注文できる声で話している','初めて会う人とは、腕1本ぶんの距離をあけている','質問だけで返さず、先に自分の話を一言している','相手の話を、最後まで遮らずに聞いている','自己紹介文に、自分にしか書けない話が1つ入っている','誘うとき、理由と場所と時間を自分から出している','会話で「なんで？」「その時どう思った？」まで聞いている','相手の反応を見て、話題を変えたり、早めに切り上げたりできる','気持ちを、自分から言葉で伝えたことがある'],
+'場数':['この3ヶ月で、新しく2人で会った人が1人以上いる','この3ヶ月で、新しく2人で会った人が2人以上いる','この3ヶ月で、新しく2人で会った人が4人以上いる','この3ヶ月で、新しく2人で会った人が7人以上いる','出会いの場所を、2つ以上使っている','今月、初めて会う人と話した','来月の予定に、人と会う日が入っている','恋愛のために、週に3時間は使えている','断られても、1週間以内に次の人へ連絡できる','会ったあとに、よかった所と直す所を書き残している']};
+const A={
+'男磨き':['美容室を予約する。「似合う長さを相談したい」と書いておく','眉・ひげ・鼻毛を、今夜20分でまとめて整える','洗顔と保湿を、夜だけでも毎日やる','人と会う前に、爪と口と汗のにおいを確かめる','毛玉・黄ばみ・かかとの減った靴を分けて、もう使わない','上か下のどちらか1つを、肩と丈の合った服に替える','週に2回、30分だけ体を動かす日を決める','似た体つきの俳優を1人決めて、服の形を寄せる','明るい場所で、人に写真を30枚撮ってもらう','仕事以外で話せるものを、3つ書き出す'],
+'魅せ方':['1分だけ動画を撮って、自分の表情と声を見る','最初の「こんにちは」だけ、少し大きく言う','初めて会う人とは腕1本ぶんあけて、横か斜めに立つ','「俺は今帰り。〇〇さんは？」と、先に自分のことを言う','相手が話し終わってから、1つ数えて話す','自己紹介文に、自分だけの話を1つ足す','次の誘いに、理由と場所と時間を入れる','会話で1回「その時どう思った？」と聞く','返事が短くなったら、話題を1回変えてみる','気持ちを伝える日を、自分の予定に書く'],
+'場数':['来月までに会う人数を、数字で決める','出会いの場所を、もう1つ足す','友達2人に「誰か紹介してほしい」と送る']};
+const E=[['髪','眉とひげ','肌','におい','傷んだ服'],['表情','声','距離','先に自分の話をする','最後まで聞く']];
+const T={
+'男磨き':'会う前の写真と見た目で、中身まで見てもらえていないかもしれない。会話を練習するより先に、ここを動かす。',
+'魅せ方':'いいところはあるのに、相手に届いていない状態。新しい服を買う前に、伝わり方を直す。',
+'場数':'会う人が少ないと、1人の返事で1日が決まってしまう。合っているかどうかも、会わないと分からない。'};
+const K=['男磨き','魅せ方','場数'],$=i=>document.getElementById(i),qs=$('qs');
+K.forEach((k,i)=>{const s=document.createElement('section');s.innerHTML=`<h2>${k}<span id="c${i}"></span></h2>`+Q[k].map((q,j)=>(i<2&&j%5===0?`<h3 class="sp">${j?'あとで足す':'先に消す'}</h3>`:'')+`<label><input type="checkbox" data-k="${i}" data-j="${j}"><span>${q}</span></label>`).join('');qs.append(s)});
+const box=(i,j)=>document.querySelector(`input[data-k="${i}"][data-j="${j}"]`);
+function score(){return K.map((k,i)=>{let n=document.querySelectorAll(`input[data-k="${i}"]:checked`).length;if(i===2&&!box(2,0).checked)n=Math.min(n,3);return Math.max(1,n)})}
+function draw(){const s=score();s.forEach((v,i)=>$('c'+i).textContent=v+'点');$('now').textContent=s.join(' × ')+' ＝ '+s[0]*s[1]*s[2]}
+qs.addEventListener('change',e=>{const k=+e.target.dataset.k,j=+e.target.dataset.j;
+ if(k===2&&j<4){for(let x=0;x<4;x++)if(e.target.checked?x<j:x>j)box(2,x).checked=e.target.checked}draw()});
+function show(){const s=score(),m=Math.min(...s),i=s.lastIndexOf(m),k=K[i],p=s[0]*s[1]*s[2],up=Math.min(10,m+2),p2=p/m*up,left=[0,1,2,3,4].filter(j=>!box(i,j).checked).length;
+ $('low').textContent=k;$('eq').textContent=s.join(' × ')+' ＝ '+p;$('eqs').textContent='男磨き × 魅せ方 × 場数（1000点満点）';
+ $('why').textContent=m>=6?'3つとも6点以上ある。直すより、会う回数を増やす時期。あとは相性の問題になる。':T[k]+`ここを${m}点から${up}点にすると、${p}が${p2}になる。`+(i===2?'':left?`「先に消す」が、まだ${left}個残っている。何かを足すより、そっちが先。`:'「先に消す」は全部できている。ここからは、足していい。');
+ const do3=m>=6||i===2?A['場数']:A[k].filter((x,j)=>!box(i,j).checked).slice(0,3);
+ $('todo').innerHTML=do3.map(x=>`<li>${x}</li>`).join('');
+ const t=`宿題1\n男磨き${s[0]}・魅せ方${s[1]}・場数${s[2]}（${p}点）\n最初に直す場所：${k}\n先に消すところ：${E.flatMap((e,x)=>e.filter((n,j)=>!box(x,j).checked)).join('・')||'なし'}\n今週やること：${do3[0]}\n一言：`;$('hw').textContent=t;
+ $('ln').href='https://line.me/R/oaMessage/%40798mfpbl/?'+encodeURIComponent(t);
+ $('form').style.display='none';$('bar').style.display='none';$('result').style.display='block';scrollTo(0,0);$('result').focus({preventScroll:true})}
+$('go').onclick=show;$('back').onclick=()=>{$('form').style.display='';$('bar').style.display='';$('result').style.display='none';scrollTo(0,0)};
+$('cp').onclick=async()=>{const t=$('hw').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('cp').textContent=ok?'コピーした':'長押しでコピーしてください'};
+draw();
+</script>
+</body>
+</html>
