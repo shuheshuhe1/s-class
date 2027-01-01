@@ -1,32 +1,25 @@
-/* すぐ読める形：LINEの確認なし。どこまで読んだかは、読む人の端末の中だけに残す */
+/* すぐ読める形：1ページに1話だけ。ほかの話へのリンクは出さず、つづきは公式LINEで受け取ってもらう。
+   話の中身は、各ページの window.EP に入っている。どこまで読んだかは、読む人の端末の中だけに残す */
 (function(){
 'use strict';
-var KEY='s-shi-manga', eps=[];
+var KEY='s-shi-manga', E=window.EP, now=Date.now();
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
 function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
 function two(n){ return ('0'+n).slice(-2); }
-/* 時間は、読む人の端末の時計ではなく、置き場所の時計で見る */
-function list(){
-  return fetch('episodes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
-    if(!r.ok) throw new Error('うまく開けませんでした。もう一度開いてください');
-    var now=Date.parse(r.headers.get('date'))||Date.now();
-    return r.json().then(function(all){
-      var pg=load(), ready=function(e){ return e.pages&&Date.parse(e.at)<=now; }, nx=all.filter(function(e){ return !ready(e); })[0];
-      eps=all.filter(ready);
-      return { episodes:eps.map(function(e){ var o=pg[e.no]||{}; return {no:e.no,title:e.title,pages:e.pages,page:Math.min(o.page||0,e.pages),done:!!o.done}; }),
-        next:nx?{no:nx.no,at:Date.parse(nx.at),late:Date.parse(nx.at)<=now}:null };
-    });
-  },function(){ throw new Error('通信できませんでした。電波のいい所で、もう一度開いてください'); });
-}
-function progress(b){
-  var e=eps.filter(function(x){ return x.no===b.ep; })[0], pg=load(), o=pg[b.ep]||{page:0,done:false};
-  o.page=Math.max(o.page,b.page); if(e&&o.page>=e.pages) o.done=true; pg[b.ep]=o; save(pg); return Promise.resolve({ok:true});
-}
+var word='第'+(E.no+1)+'話', out=function(){ return E.next&&now>=Date.parse(E.next); };
+function day(t){ var d=new Date(Date.parse(t)+9*3600e3); return (d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日の朝'+d.getUTCHours()+'時'; }
 window.SM_SIMPLE={
-  query:location.search,
-  page:function(no,p){ var e=eps.filter(function(x){ return x.no===no; })[0]; return e.dir+'/'+two(p)+'.webp'; },
-  api:function(m,path,b){ return path==='progress'?progress(b):list(); },
-  addUrl:'https://lin.ee/TniNWVB',
+  single:true, query:'?ep='+E.no,
+  page:function(no,p){ return two(p)+'.webp'; },
+  api:function(m,path,b){
+    var pg=load(), o=pg[E.no]||{page:0,done:false};
+    if(path==='progress'){ o.page=Math.max(o.page,b.page); if(o.page>=E.pages) o.done=true; pg[E.no]=o; save(pg); return Promise.resolve({ok:true}); }
+    return Promise.resolve({episodes:[{no:E.no,title:E.title,pages:E.pages,page:Math.min(o.page||0,E.pages),done:!!o.done}],next:null});
+  },
+  /* 次の話が出る前は日にち、出たあとは「第2話」と送ってもらう */
+  endText:function(){ return out()?word+'は、公式LINEで読めます。\n「'+word+'」と送ってください。':word+'は、'+day(E.next)+'。\n公式LINEに届きます。'; },
+  endLabel:function(){ return out()?'公式LINEで'+word+'を読む':'公式LINEをひらく'; },
+  endUrl:function(){ return out()?'https://line.me/R/oaMessage/%40798mfpbl/?'+encodeURIComponent(word):'https://lin.ee/TniNWVB'; },
   small:'実話をもとにした物語です。一部は演出です。絵はAIで制作しています。\nどこまで読んだかは、お使いの端末の中だけに残ります。'
 };
 })();

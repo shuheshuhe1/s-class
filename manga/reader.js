@@ -105,14 +105,15 @@ function read(no){
   stop=function(){ removeEventListener('scroll',see); document.removeEventListener('visibilitychange',hide); clearTimeout(t); };
   var nx=data.episodes.filter(function(x){ return x.no===no+1; })[0];
   show([
-    el('div',{class:'bar'},[el('button',{text:'← もどる',on:back}),pos,el('span',{style:'padding-right:12px',text:'第'+no+'話'})])
-  ].concat(boxes,[el('div',{class:'end'},[
+    el('div',{class:'bar'},[SM&&SM.single?el('span',{class:'name',text:'S氏物語'}):el('button',{text:'← もどる',on:back}),pos,el('span',{style:'padding-right:12px',text:'第'+no+'話'})])
+  ].concat(boxes,[SM&&SM.single?el('div',{class:'end'},[
+    el('h2',{text:'つづく'}), el('p',{text:SM.endText()}),
+    el('a',{class:'btn',href:SM.endUrl(),text:SM.endLabel()}), el('p',{class:'small',text:SM.small})
+  ]):el('div',{class:'end'},[
     el('h2',{text:'つづく'}),
     nx?null:nextLine(),
-    !nx&&SM&&SM.addUrl?el('p',{class:'small',text:'次の話も、この同じページに出ます。\nページが見つからなくなったら、公式LINEで「漫画」と送ってください。'}):null,
     nx?el('button',{class:'btn',text:'第'+nx.no+'話を読む',on:function(){ send(true); stop(); read(nx.no); }}):null,
     cfg.oaId?el('a',{class:'btn sub',href:'https://line.me/R/oaMessage/'+encodeURIComponent(cfg.oaId)+'/?'+encodeURIComponent('S氏物語 第'+no+'話の感想：'),text:'感想をLINEで送る'}):null,
-    !nx&&SM&&SM.addUrl?el('a',{class:'btn sub',href:SM.addUrl,text:'公式LINEをひらく'}):null,
     el('button',{class:'btn sub',text:'一覧にもどる',on:back})
   ])]));
   addEventListener('scroll',see,{passive:true}); document.addEventListener('visibilitychange',hide);

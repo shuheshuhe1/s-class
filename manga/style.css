@@ -21,6 +21,7 @@ button{cursor:pointer}
 .next{padding:18px 0;margin:0}
 .small{margin:36px 0 0;line-height:1.8;white-space:pre-line}
 .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 4px;background:rgba(11,13,18,.92);font-size:14px}
+.bar .name{padding-left:12px;font:600 16px/44px var(--min);letter-spacing:.08em}
 .bar button{min-height:44px;padding:0 12px;border:0;background:none}
 .pg{display:block;width:100%;height:auto;background:#171a21;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .pw{position:relative;margin:0 0 2px;min-height:120px}
@@ -37,3 +38,4 @@ button{cursor:pointer}
 .adm td button{min-height:44px;border:0;background:none;color:var(--dim);text-decoration:underline;padding:0}
 .scroll{overflow-x:auto}
 .scroll th,.scroll td{white-space:nowrap;padding-right:16px}
+.end .btn+.small{margin-top:44px}
